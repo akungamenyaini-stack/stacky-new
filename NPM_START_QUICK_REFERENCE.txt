@@ -1,0 +1,96 @@
+# 🚀 NPM START - QUICK REFERENCE CARD
+
+**Copy & Paste Ready**
+
+---
+
+## INSTALLATION (First Time Only)
+
+```bash
+# Navigate to project
+cd /media/rifqireis/New\ Volume/my-project/Tokoku/stacky-new
+
+# Install Node packages
+npm install
+
+# Install Python packages  
+pip3 install -r python/requirements.txt
+```
+
+---
+
+## START SYSTEM
+
+```bash
+npm start
+```
+
+**Wait 3-5 seconds for startup to complete**
+
+---
+
+## ACCESS DASHBOARD
+
+Open browser: **http://localhost:3000**
+
+---
+
+## STOP SYSTEM
+
+Press: **Ctrl+C**
+
+---
+
+## TROUBLESHOOTING
+
+### "Command not found: node"
+```bash
+sudo apt-get install -y nodejs npm
+```
+
+### "ModuleNotFoundError: No module named 'requests'"
+```bash
+pip3 install requests
+```
+
+### "Port 3000 already in use"
+```bash
+lsof -i :3000
+kill -9 <PID>
+```
+
+### "Python bot doesn't start"
+```bash
+python3 python/main.py
+```
+
+---
+
+## WHAT STARTS
+
+✅ Node.js Web Server (port 3000)  
+✅ Python Bot (topup monitoring)  
+✅ Scheduler Service  
+✅ Database System  
+
+---
+
+## EXPECTED OUTPUT
+
+```
+WEB  | ✅ Server Run  : http://localhost:3000
+BOT  | 🕵️ Topup Listener: Siap memantau mutasi/SMS...
+```
+
+---
+
+## DOCUMENTATION
+
+- **NPM_START_COMPLETE_GUIDE.md** ← Detailed guide
+- **NPM_START_READY.md** ← Full verification
+- **NPM_START_SUMMARY.txt** ← Overview
+
+---
+
+That's it! One command runs everything! 🎉
+

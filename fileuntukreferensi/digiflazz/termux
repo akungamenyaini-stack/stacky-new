@@ -1,0 +1,25 @@
+#!/bin/bash
+# Konfigurasi
+SOURCE=/sdcard/digiflazz
+DEST=~/digiflazz
+
+# Warna
+H="\033[92m"
+K="\033[93m"
+P="\033[0m"
+
+echo -e "${K}🔄 Sedang mengambil data: SDCARD ➡️ TERMUX...${P}"
+
+# Cek apakah folder asal ada
+if [ ! -d "$SOURCE" ]; then
+    echo "❌ Folder $SOURCE tidak ditemukan di SD Card!"
+    exit 1
+fi
+
+# Buat folder tujuan jika belum ada
+mkdir -p "$DEST"
+
+# Proses Copy
+cp -rf "$SOURCE/"* "$DEST/"
+
+echo -e "${H}✅ SELESAI! Data siap digunakan di Termux.${P}"

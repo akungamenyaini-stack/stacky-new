@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Monitor Pesanan</title>
+    <link rel="stylesheet" href="/css/store.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        body { padding-bottom: 100px; }
+        .order-card { cursor: pointer; }
+        .order-card .icon-wrap { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .order-card .icon-wrap.manual { background: var(--primary-bg); color: var(--primary); }
+        .order-card .icon-wrap.digi { background: #FFF4E5; color: #E67E22; }
+        .order-card .mid { flex: 1; min-width: 0; }
+        .order-card .item-name { font-size: 15px; font-weight: 700; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .order-card .target-line { font-size: 12px; color: var(--text-sec); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+        .order-card .badge-pill { padding: 4px 10px; border-radius: 20px; font-size: 10px; font-weight: 700; }
+        .order-card .date-small { font-size: 11px; color: var(--text-sec); margin-top: 4px; }
+        .order-card .sender-line { font-size: 11px; color: #9ca3af; margin-top: 4px; }
+        .tabs-nav-orders { display: flex; background: #f0f2f5; padding: 4px; border-radius: 14px; margin-bottom: 16px; }
+        .tabs-nav-orders .tab-item { flex: 1; text-align: center; padding: 10px; font-size: 13px; font-weight: 600; color: #8e8e93; border-radius: 10px; }
+        .tabs-nav-orders .tab-item.active { background: white; color: var(--text-main); box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .tab-content-orders { display: none; }
+        .tab-content-orders.active { display: block; }
+        .search-input { width: 100%; padding: 12px 16px; border-radius: 12px; border: 1px solid rgba(0,0,0,0.06); background: #F2F2F7; font-size: 15px; margin-bottom: 12px; }
+        .search-input:focus { outline: none; border-color: var(--primary); background: white; }
+        #receiptText { font-family: 'Courier New', Courier, monospace; background: #f8f9fa; padding: 15px; border: 1px dashed #ccc; white-space: pre-wrap; border-radius: 8px; max-height: 320px; overflow: auto; font-size: 13px; margin-bottom: 16px; }
+        .btn-salin { background: #eee; color: var(--text-main); width: 100%; padding: 14px; font-weight: 600; border-radius: 12px; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .btn-tutup-sheet { background: var(--danger-bg); color: var(--danger); width: 100%; padding: 14px; font-weight: 600; border-radius: 12px; }
+        .btn-delay { background: #FFF4E5 !important; color: #E67E22 !important; }
+        .btn-delay-sheet { background: #FFF4E5 !important; color: #E67E22 !important; }
+        .btn-cancel-sheet { background: var(--danger-bg) !important; color: var(--danger) !important; }
+        .notif-sent-badge { font-size: 11px; color: var(--success); margin-left: 4px; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Pesanan</h1>
+        <a href="/" class="btn" style="width: auto; padding: 8px 12px; background: #f0f2f5; color: var(--primary); text-decoration: none;">
+            <i class="ph-bold ph-arrow-left"></i> Kembali
+        </a>
+    </div>
+
+    <div class="container">
+        <input type="text" id="orderSearch" class="input-box" placeholder="Cari ID, nama, target..." style="margin-bottom: 12px;" autocomplete="off">
+        <div class="tabs-nav-orders">
+            <div class="tab-item <%= searchQuery ? '' : 'active' %>" data-tab="active">Berlangsung (<%= active.length %>)</div>
+            <div class="tab-item <%= searchQuery ? 'active' : '' %>" data-tab="history">Riwayat</div>
+        </div>
+
+        <div id="panel-active" class="tab-content-orders <%= searchQuery ? '' : 'active' %>">
+            <% active.forEach(order => {
+                const now = Date.now();
+                const isReady = now >= order.due_date;
+                const diffDays = Math.ceil((order.due_date - now) / (1000 * 60 * 60 * 24));
+                const orderType = (order.type || 'MANUAL').toUpperCase();
+                const waktuDetail = new Date(order.due_date).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).replace(/\./g, ':');
+                const senderNick = order.sender_nick || order.executor || '-';
+                const createdStr = new Date(order.created_at).toLocaleString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }).replace(/\./g, ':');
+            %>
+            <div class="card order-card order-card-searchable" style="margin-bottom: 12px;" data-search-text="<%= (order.item_name + ' ' + order.id + ' ' + (order.buyer_name || '') + ' ' + (order.target_data || '') + ' ' + (senderNick || '')).toLowerCase().replace(/"/g, '') %>"
+                 data-order-id="<%= order.id %>" data-item-name="<%= (order.item_name || '').replace(/"/g, '&quot;') %>" data-target="<%= (order.target_data || '').replace(/"/g, '&quot;') %>" data-buyer="<%= (order.buyer_name || '').replace(/"/g, '&quot;') %>"
+                 data-sender-nick="<%= (senderNick || '').replace(/"/g, '&quot;') %>" data-sender-id="<%= ((order.sender_id != null && order.sender_id !== '' ? order.sender_id : (order.executor_id || ''))).toString().replace(/"/g, '&quot;') %>" data-created-at="<%= order.created_at %>" data-due-date="<%= order.due_date %>" data-receipt-b64="" data-is-active="1" data-is-ready="<%= isReady ? '1' : '0' %>" data-notified="<%= order.notified ? '1' : '0' %>"
+                 onclick="openOrderMenu(this)">
+                <div class="flex-row" style="align-items: flex-start; gap: 12px;">
+                    <div class="icon-wrap <%= orderType === 'DIGI' ? 'digi' : 'manual' %>">
+                        <% if (orderType === 'DIGI') { %><i class="ph-fill ph-lightning" style="font-size: 24px;"></i><% } else { %><i class="ph-fill ph-user" style="font-size: 24px;"></i><% } %>
+                    </div>
+                    <div class="mid">
+                        <div class="item-name"><%= order.item_name %></div>
+                        <div class="target-line"><%= order.target_data %></div>
+                        <div class="buyer-line" style="font-size: 12px; color: var(--text-sec); margin-top: 2px;">Pembeli: <%= order.buyer_name || '-' %></div>
+                        <div class="sender-line">Pengirim: <%= senderNick %></div>
+                        <% if (order.notified) { %><span class="notif-sent-badge"><i class="ph ph-bell-ringing"></i> Notif terkirim</span><% } %>
+                    </div>
+                    <div style="text-align: right; flex-shrink: 0;">
+                        <span class="badge-pill <%= isReady ? 'bg-green' : 'bg-gray' %>" style="<%= isReady ? 'background: var(--success-bg); color: var(--success);' : 'background: #eee; color: #666;' %>"><%= isReady ? 'Siap' : 'H-' + diffDays %></span>
+                        <div class="date-small"><%= waktuDetail %></div>
+                    </div>
+                </div>
+            </div>
+            <% }) %>
+            <% if (active.length === 0) { %>
+            <div style="text-align: center; padding: 40px 20px; color: var(--text-sec);">
+                <i class="ph-duotone ph-package" style="font-size: 48px;"></i>
+                <p style="margin: 12px 0 0;">Tidak ada pesanan aktif.</p>
+            </div>
+            <% } %>
+        </div>
+
+        <div id="panel-history" class="tab-content-orders <%= searchQuery ? 'active' : '' %>">
+            <% history.forEach(h => {
+                const tgl = new Date(h.created_at).toLocaleDateString('id-ID');
+                const hType = (h.type || 'MANUAL').toUpperCase();
+                const searchText = ((h.buyer_name || '') + ' ' + (h.item_name || '') + ' ' + (h.id || '') + ' ' + (h.target_data || '')).toLowerCase().replace(/"/g, '');
+                const hSenderNick = h.sender_nick || h.executor || '-';
+                const hCreatedStr = new Date(h.created_at).toLocaleString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }).replace(/\./g, ':');
+                const hReceiptB64 = Buffer.from(h.receipt_data || '').toString('base64');
+            %>
+            <div class="card order-card order-card-searchable" style="margin-bottom: 12px; cursor: pointer;" data-search-text="<%= (searchText + ' ' + (hSenderNick || '')).toLowerCase().replace(/"/g, '') %>"
+                 data-order-id="<%= h.id %>" data-item-name="<%= (h.item_name || '').replace(/"/g, '&quot;') %>" data-target="<%= (h.target_data || '').replace(/"/g, '&quot;') %>" data-buyer="<%= (h.buyer_name || '').replace(/"/g, '&quot;') %>"
+                 data-sender-nick="<%= (hSenderNick || '').replace(/"/g, '&quot;') %>" data-sender-id="<%= ((h.sender_id != null && h.sender_id !== '' ? h.sender_id : (h.executor_id || ''))).toString().replace(/"/g, '&quot;') %>" data-created-at="<%= h.created_at %>" data-due-date="<%= h.due_date || '' %>" data-receipt-b64="<%= hReceiptB64 %>" data-is-active="0" data-status="<%= h.status %>"
+                 onclick="openOrderMenu(this)">
+                <div class="flex-row" style="align-items: flex-start; gap: 12px;">
+                    <div class="icon-wrap <%= hType === 'DIGI' ? 'digi' : 'manual' %>" style="width: 44px; height: 44px;">
+                        <% if (hType === 'DIGI') { %><i class="ph-fill ph-lightning" style="font-size: 22px;"></i><% } else { %><i class="ph-fill ph-user" style="font-size: 22px;"></i><% } %>
+                    </div>
+                    <div class="mid">
+                        <div class="item-name"><%= h.item_name %></div>
+                        <div class="target-line"><%= h.target_data %></div>
+                        <div class="buyer-line" style="font-size: 12px; color: var(--text-sec); margin-top: 2px;">Pembeli: <%= h.buyer_name || '-' %></div>
+                        <div class="sender-line">Pengirim: <%= hSenderNick %></div>
+                    </div>
+                    <div style="text-align: right; flex-shrink: 0;">
+                        <span class="badge <%= h.status === 'CANCELLED' ? 'bg-red' : 'bg-green' %>"><%= h.status %></span>
+                        <div class="date-small"><%= tgl %></div>
+                    </div>
+                </div>
+            </div>
+            <% }) %>
+            <% if (history.length === 0) { %>
+            <div style="text-align: center; padding: 40px 20px; color: var(--text-sec);">
+                <i class="ph-duotone ph-archive" style="font-size: 48px;"></i>
+                <p style="margin: 12px 0 0;">Tidak ditemukan.</p>
+            </div>
+            <% } %>
+        </div>
+    </div>
+
+    <!-- Modal Action Sheet: Info Detail + Struk + Tombol Aksi -->
+    <div class="modal-overlay" id="receiptOverlay" onclick="closeOrderMenu()"></div>
+    <div class="bottom-sheet" id="sheet">
+        <div class="sheet-handle"></div>
+        <h3 style="margin: 0 0 4px; font-size: 18px; font-weight: 700;">Detail Pesanan</h3>
+        <p style="margin: 0 0 12px; font-size: 13px; color: var(--text-sec);" id="sheetSubtitle">—</p>
+
+        <div class="info-detail-block" style="background: #F2F2F7; border-radius: 12px; padding: 12px; margin-bottom: 16px;">
+            <div style="font-size: 11px; text-transform: uppercase; color: var(--text-sec); margin-bottom: 8px; font-weight: 600;">Info Detail</div>
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+                <i class="ph ph-user-gear" style="font-size: 16px; color: var(--primary);"></i>
+                <span id="sheetSenderNick" style="font-size: 14px; font-weight: 600;">—</span>
+            </div>
+            <div style="font-size: 12px; color: var(--text-sec); margin-bottom: 2px;">Waktu Order: <span id="sheetCreatedAt">—</span></div>
+            <div style="font-size: 12px; color: var(--text-sec);">ID Transaksi: <span id="sheetOrderId" class="font-monospace">—</span></div>
+        </div>
+
+        <div style="font-size: 11px; text-transform: uppercase; color: var(--text-sec); margin-bottom: 6px; font-weight: 600;">Struk</div>
+        <pre id="receiptText"></pre>
+
+        <!-- Struk A: Copy Info Add Friend (hanya order aktif / Pending) -->
+        <div id="sheetGroupReceiptA" style="display: none; margin-bottom: 12px;">
+            <div class="small text-muted mb-2">Instruksi Add Friend (Struk A)</div>
+            <div class="flex-row" style="gap: 8px; margin-bottom: 8px;">
+                <button type="button" class="btn-salin" id="btnCopyStrukAId" style="flex: 1; margin-bottom: 0;"><i class="ph-bold ph-copy"></i> 🇮🇩 IND</button>
+                <button type="button" class="btn-salin" id="btnCopyStrukAEn" style="flex: 1; margin-bottom: 0;"><i class="ph-bold ph-copy"></i> 🇬🇧 ENG</button>
+            </div>
+        </div>
+        <!-- Struk B: Copy Bukti Kirim (hanya order Success/DONE) -->
+        <div id="sheetGroupReceiptB" style="display: none; margin-bottom: 12px;">
+            <div class="small text-muted mb-2">Bukti Kirim (Struk B)</div>
+            <div class="flex-row" style="gap: 8px; margin-bottom: 8px;">
+                <button type="button" class="btn-salin" id="btnCopyStrukBId" style="flex: 1; margin-bottom: 0;"><i class="ph-bold ph-copy"></i> 🇮🇩 IND</button>
+                <button type="button" class="btn-salin" id="btnCopyStrukBEn" style="flex: 1; margin-bottom: 0;"><i class="ph-bold ph-copy"></i> 🇬🇧 ENG</button>
+            </div>
+        </div>
+
+        <!-- Grup Utama: Selesaikan (hanya active + siap) -->
+        <div id="sheetGroupPrimary" style="display: none; margin-bottom: 12px;">
+            <form id="formFinish" action="/finish-order" method="POST" onsubmit="return confirm('Anda yakin ingin mengubah status pesanan ini? Pastikan item sudah dikirim di game.');">
+                <input type="hidden" name="id" id="formFinishId">
+                <button type="submit" class="btn-primary" style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <i class="ph-bold ph-check-circle"></i> Selesaikan Pesanan
+                </button>
+            </form>
+        </div>
+
+        <!-- Grup Sekunder: Tunda + Batal (active only, kecil) -->
+        <div id="sheetGroupSecondary" style="display: none; gap: 8px; margin-bottom: 12px;" class="flex-row">
+            <form id="formDelay" action="/delay-order" method="POST" style="flex: 1;">
+                <input type="hidden" name="id" id="formDelayId">
+                <input type="hidden" name="days" id="formDelayDays">
+                <button type="button" class="btn btn-delay-sheet" style="width: 100%; padding: 10px; font-size: 12px;"><i class="ph-bold ph-clock-countdown"></i> Tunda</button>
+            </form>
+            <form id="formCancel" action="/cancel-order" method="POST" style="flex: 1;" onsubmit="return confirm('Anda yakin ingin mengubah status pesanan ini? Stok akan dikembalikan.');">
+                <input type="hidden" name="id" id="formCancelId">
+                <button type="submit" class="btn btn-cancel-sheet" style="width: 100%; padding: 10px; font-size: 12px;"><i class="ph-bold ph-x"></i> Batal</button>
+            </form>
+        </div>
+
+        <!-- History DONE: fallback Salin Struk (struk tersimpan) -->
+        <button type="button" class="btn-salin" id="btnSalinStruk" style="display: none;">
+            <i class="ph-bold ph-copy"></i> Salin Struk Tersimpan
+        </button>
+
+        <!-- Parser: Parse order ke form kasir (untuk completed orders) -->
+        <button type="button" class="btn-primary" id="btnParseToKasir" style="display: none; margin-bottom: 10px;" onclick="parseOrderToKasir()">
+            <i class="ph-bold ph-arrow-circle-right"></i> Input Ulang di Kasir
+        </button>
+
+        <button type="button" class="btn-tutup-sheet" onclick="closeOrderMenu()">
+            <i class="ph-bold ph-x"></i> Tutup
+        </button>
+    </div>
+
+    <script type="application/json" id="receiptTemplatesJson">{"a_id":<%- JSON.stringify(typeof receipt_template_a_id !== 'undefined' ? receipt_template_a_id : '') %>,"a_en":<%- JSON.stringify(typeof receipt_template_a_en !== 'undefined' ? receipt_template_a_en : '') %>,"b_id":<%- JSON.stringify(typeof receipt_template_b_id !== 'undefined' ? receipt_template_b_id : '') %>,"b_en":<%- JSON.stringify(typeof receipt_template_b_en !== 'undefined' ? receipt_template_b_en : '') %>}</script>
+    <script type="application/json" id="accountsIndexJson"><%- JSON.stringify(typeof accounts !== 'undefined' ? accounts : []) %></script>
+    <script>
+        var receiptTemplates = (function(){ var el = document.getElementById('receiptTemplatesJson'); return el ? JSON.parse(el.textContent) : { a_id: '', a_en: '', b_id: '', b_en: '' }; })();
+        var accountsIndex = (function() {
+            var el = document.getElementById('accountsIndexJson');
+            var list = el ? JSON.parse(el.textContent || '[]') : [];
+            var map = {};
+            list.forEach(function(acc) {
+                if (acc && acc.nick) map[acc.nick] = acc.id || acc.game_id || '-';
+            });
+            return map;
+        })();
+
+        function resolveSenderIdsByNick(senderNick) {
+            var nicks = (senderNick || '').split(',').map(function(x) { return x.trim(); }).filter(Boolean);
+            if (nicks.length === 0) return '-';
+            return nicks.map(function(n) { return accountsIndex[n] || '-'; }).join(',');
+        }
+
+        function buildReceiptFromTemplate(template, data) {
+            if (!template) return '';
+            // ✓ RECEIPT FIX: Replace ALL 12 placeholders
+            return template
+                .replace(/%ORDER_ID%/g, (data.orderId || '-').toString())
+                .replace(/%ITEM%/g, (data.item || '-').toString())
+                .replace(/%BUYER%/g, (data.buyer || '-').toString())
+                .replace(/%TARGET_FULL%/g, (data.target || '-').toString())
+                .replace(/%TARGET_NICK%/g, (data.targetNick || '-').toString())
+                .replace(/%TARGET_ID%/g, (data.targetId || '-').toString())
+                .replace(/%SENDER_NICK%/g, (data.senderNick || '-').toString())
+                .replace(/%SENDER_ID%/g, (data.senderId || '-').toString())
+                .replace(/%DATE%/g, (data.dateStr || '-').toString())
+                .replace(/%DATE_ID%/g, (data.dateId || '-').toString())
+                .replace(/%DATE_EN%/g, (data.dateEn || '-').toString())
+                .replace(/%SENDER_LIST%/g, (data.senderList || '-').toString());
+        }
+
+        function getReceiptDateStr(createdAt, dueDate) {
+            // ✓ STRUK: Always calculate from createdAt to ensure correct +7/+8 logic and 15:00 WIB time
+            // Ignore dueDate parameter - STRUK must always use order creation time
+            
+            const createdDate = new Date(parseInt(createdAt, 10) || Date.now());
+            
+            // Determine WIB hour: WIB = UTC + 7 hours, use modulo 24 for wraparound
+            const utcHour = createdDate.getUTCHours();
+            const wibHour = (utcHour + 7) % 24;
+            
+            // If order created at/after 15:00 WIB, delivery is +8 days; otherwise +7 days
+            const daysToAdd = wibHour >= 15 ? 8 : 7;
+            
+            // Set delivery date to specified number of days later at 08:00 UTC (15:00 WIB)
+            const deliveryTime = new Date(createdDate);
+            deliveryTime.setUTCHours(0, 0, 0, 0);
+            deliveryTime.setUTCDate(deliveryTime.getUTCDate() + daysToAdd);
+            deliveryTime.setUTCHours(8, 0, 0, 0);
+            
+            const day = deliveryTime.getUTCDate(), 
+                  month = deliveryTime.getUTCMonth() + 1, 
+                  year = deliveryTime.getUTCFullYear();
+            return day + '/' + month + '/' + year + ', pukul 15.00 WIB';
+        }
+
+        (function tabs() {
+            document.querySelectorAll('.tabs-nav-orders .tab-item').forEach(function(el) {
+                el.addEventListener('click', function() {
+                    var t = this.getAttribute('data-tab');
+                    document.querySelectorAll('.tabs-nav-orders .tab-item').forEach(function(x) { x.classList.remove('active'); });
+                    this.classList.add('active');
+                    document.querySelectorAll('.tab-content-orders').forEach(function(p) { p.classList.remove('active'); });
+                    document.getElementById('panel-' + t).classList.add('active');
+                });
+            });
+        })();
+
+        (function searchBar() {
+            var input = document.getElementById('orderSearch');
+            if (!input) return;
+            input.addEventListener('input', function() {
+                var q = (this.value || '').toLowerCase().trim();
+                document.querySelectorAll('.order-card-searchable').forEach(function(card) {
+                    var text = (card.getAttribute('data-search-text') || card.textContent || '').toLowerCase();
+                    card.style.display = q === '' || text.indexOf(q) !== -1 ? '' : 'none';
+                });
+            });
+        })();
+
+        var currentReceiptData = '';
+        var currentOrderId = '';
+        var currentReceiptCardData = null;
+
+        function openOrderMenu(cardEl) {
+            var d = cardEl.dataset;
+            var orderId = d.orderId || '-';
+            var itemName = (d.itemName || '').replace(/&quot;/g, '"');
+            var target = (d.target || '').replace(/&quot;/g, '"');
+            var buyer = (d.buyer || '').replace(/&quot;/g, '"');
+            var senderNick = (d.senderNick || '').replace(/&quot;/g, '"') || '-';
+            var senderId = (d.senderId || '').replace(/&quot;/g, '"') || '-';
+            if (!senderId || senderId === '-') {
+                senderId = resolveSenderIdsByNick(senderNick);
+            }
+            var createdAt = parseInt(d.createdAt, 10) || 0;
+            var dueDate = d.dueDate || '';
+            var receiptB64 = d.receiptB64 || '';
+            var isActive = d.isActive === '1';
+            var isReady = d.isReady === '1';
+            var notified = d.notified === '1';
+            var status = (d.status || '').toUpperCase();
+
+            var sheetNotifiedLine = document.getElementById('sheetNotifiedLine');
+            if (sheetNotifiedLine) sheetNotifiedLine.style.display = (isActive && notified) ? 'block' : 'none';
+
+            var createdStr = createdAt ? new Date(createdAt).toLocaleString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }).replace(/\./g, ':') : '-';
+            var dateStr = getReceiptDateStr(createdAt, dueDate);
+
+            document.getElementById('sheetSubtitle').textContent = itemName ? itemName + ' · ' + target : '—';
+            document.getElementById('sheetSenderNick').textContent = senderNick;
+            document.getElementById('sheetCreatedAt').textContent = createdStr;
+            document.getElementById('sheetOrderId').textContent = orderId;
+
+            try { currentReceiptData = receiptB64 ? atob(receiptB64) : ''; } catch (e) { currentReceiptData = ''; }
+            document.getElementById('receiptText').textContent = currentReceiptData || (isActive ? 'Struk akan tersedia setelah pesanan selesai.' : 'Struk tidak tersedia.');
+
+            // ✓ RECEIPT FIX: Extract target info from target_data
+            // Format: "123456789 (Zone 1) Swordmaster" → split by () to get parts
+            var targetParts = (target || '').split(/[()]/);
+            var targetId = targetParts.length > 0 ? targetParts[0].trim() : '-';
+            var targetNick = targetParts.length > 2 ? targetParts[2].trim() : '-';
+            
+            // ✓ RECEIPT FIX: Calculate delivery date (same logic as getReceiptDateStr)
+            var deliveryDate;
+            if (dueDate && parseInt(dueDate, 10)) {
+                deliveryDate = new Date(parseInt(dueDate, 10));
+            } else {
+                var createdDate = new Date(parseInt(createdAt, 10) || Date.now());
+                var utcHour = createdDate.getUTCHours();
+                var wibHour = (utcHour + 7) % 24;
+                var daysToAdd = wibHour >= 15 ? 8 : 7;
+                
+                deliveryDate = new Date(createdDate);
+                deliveryDate.setUTCHours(0, 0, 0, 0);
+                deliveryDate.setUTCDate(deliveryDate.getUTCDate() + daysToAdd);
+                deliveryDate.setUTCHours(8, 0, 0, 0);
+            }
+            
+            var dateId = deliveryDate.getUTCDate() + '/' + (deliveryDate.getUTCMonth() + 1) + '/' + deliveryDate.getUTCFullYear() + ', 15.00 WIB';
+            var dateEn = (deliveryDate.getUTCMonth() + 1) + '/' + deliveryDate.getUTCDate() + '/' + deliveryDate.getUTCFullYear() + ', 08.00 UTC';
+
+            currentReceiptCardData = {
+                buyer: buyer,
+                item: itemName,
+                target: target,
+                targetNick: targetNick,
+                targetId: targetId,
+                orderId: orderId,
+                senderNick: senderNick,
+                senderId: senderId,
+                dateStr: dateStr,
+                dateId: dateId,
+                dateEn: dateEn,
+                senderList: buildSenderListForTemplate(senderNick, senderId)  // Format for %SENDER_LIST% placeholder
+            };
+
+            var groupPrimary = document.getElementById('sheetGroupPrimary');
+            var groupSecondary = document.getElementById('sheetGroupSecondary');
+            var groupReceiptA = document.getElementById('sheetGroupReceiptA');
+            var groupReceiptB = document.getElementById('sheetGroupReceiptB');
+            var btnSalin = document.getElementById('btnSalinStruk');
+            var btnParseKasir = document.getElementById('btnParseToKasir');
+
+            if (isActive) {
+                groupPrimary.style.display = isReady ? 'block' : 'none';
+                groupSecondary.style.display = 'flex';
+                groupReceiptA.style.display = 'block';
+                groupReceiptB.style.display = 'none';
+                btnSalin.style.display = 'none';
+                btnParseKasir.style.display = 'none';
+                currentOrderId = orderId;
+                document.getElementById('formFinishId').value = orderId;
+                document.getElementById('formDelayId').value = orderId;
+                document.getElementById('formCancelId').value = orderId;
+            } else {
+                groupPrimary.style.display = 'none';
+                groupSecondary.style.display = 'none';
+                groupReceiptA.style.display = 'none';
+                groupReceiptB.style.display = status === 'DONE' ? 'block' : 'none';
+                btnSalin.style.display = currentReceiptData ? 'flex' : 'none';
+                btnParseKasir.style.display = status === 'DONE' ? 'block' : 'none';  // ← Show parser button untuk completed orders
+                btnParseKasir.setAttribute('data-order-id', orderId);  // Store order ID
+            }
+
+            document.getElementById('receiptOverlay').classList.add('active');
+            document.getElementById('sheet').classList.add('active');
+        }
+
+        function closeOrderMenu() {
+            document.getElementById('receiptOverlay').classList.remove('active');
+            document.getElementById('sheet').classList.remove('active');
+        }
+
+        document.getElementById('btnSalinStruk').addEventListener('click', function() {
+            if (currentReceiptData) {
+                navigator.clipboard.writeText(currentReceiptData).then(function() {
+                    if (typeof Swal !== 'undefined') Swal.fire({ icon: 'success', title: 'Struk disalin!', toast: true, position: 'top-end', showConfirmButton: false, timer: 2000 });
+                    else alert('Struk disalin!');
+                });
+            }
+        });
+
+        // === PARSER: Parse order to cashier form ===
+        function parseOrderToKasir() {
+            var orderId = document.getElementById('btnParseToKasir').getAttribute('data-order-id');
+            if (!orderId) {
+                alert('Order ID tidak ditemukan');
+                return;
+            }
+
+            // Show loading indicator
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({
+                    title: 'Mengambil data...',
+                    didOpen: function() {
+                        Swal.showLoading();
+                    },
+                    willClose: function() {
+                        Swal.hideLoading();
+                    }
+                });
+            }
+
+            // Fetch parser data from API
+            fetch('/parse-order/' + encodeURIComponent(orderId))
+                .then(function(res) {
+                    if (!res.ok) throw new Error('Request gagal: ' + res.status);
+                    return res.json();
+                })
+                .then(function(data) {
+                    // Store data di localStorage
+                    window.localStorage.setItem('parserData', JSON.stringify(data));
+                    
+                    // Close any Swal alert
+                    if (typeof Swal !== 'undefined') Swal.close();
+                    
+                    // Redirect to cashier
+                    window.location.href = '/cashier?mode=parser';
+                })
+                .catch(function(err) {
+                    console.error('[PARSER ERROR]', err);
+                    if (typeof Swal !== 'undefined') {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Gagal Parse',
+                            text: err.message || 'Terjadi kesalahan saat mengambil data order'
+                        });
+                    } else {
+                        alert('Error: ' + (err.message || 'Terjadi kesalahan'));
+                    }
+                });
+        }
+
+        function buildSenderList(nickStr, idStr) {
+            var nicks = (nickStr || '').split(',').map(function(x) { return x.trim(); }).filter(Boolean);
+            var ids = (idStr || '').split(',').map(function(x) { return x.trim(); }).filter(Boolean);
+            if (nicks.length <= 1) {
+                return 'Nick : ' + (nicks[0] || '-') + '\nID   : ' + (ids[0] || '-');
+            }
+            return nicks.map(function(n, i) {
+                return (i + 1) + '. Nick : ' + n + '\n   ID   : ' + (ids[i] || '-');
+            }).join('\n');
+        }
+
+        function buildSenderListForTemplate(nickStr, idStr) {
+            var nicks = (nickStr || '').split(',').map(function(x) { return x.trim(); }).filter(Boolean);
+            var ids = (idStr || '').split(',').map(function(x) { return x.trim(); }).filter(Boolean);
+            if (nicks.length === 0) return '';
+            if (nicks.length === 1) {
+                return 'Nick : ' + nicks[0] + '\nId     : ' + (ids[0] || '-');
+            }
+            return nicks.map(function(n, i) {
+                var id = ids[i] || '-';
+                return (i + 1) + '. Nick : ' + n + '\n   Id     : ' + id;
+            }).join('\n');
+        }
+
+        function buildInfoPengirimanReceipt(lang, data) {
+            var senderList = buildSenderList(data.senderNick, data.senderId);
+            if (lang === 'en') {
+                return '==============================\n' +
+                    '      ORDER DETAILS\n' +
+                    '==============================\n\n' +
+                    'ORDER DATA\n' +
+                    'No.           : ' + (data.orderId || '-') + '\n' +
+                    'Item         : ' + (data.item || '-') + '\n' +
+                    'Target      : ' + (data.target || '-') + '\n' +
+                    'Ship date : ' + (data.dateStr || '-') + '\n\n' +
+                    'SENDER INFO\n' + senderList + '\n' +
+                    '------------------------------\n' +
+                    'IMPORTANT:\n' +
+                    'Please add the accounts above.\n' +
+                    '==============================';
+            }
+            return '==============================\n' +
+                '      RINCIAN PEMESANAN\n' +
+                '==============================\n\n' +
+                'DATA PESANAN\n' +
+                'No.           : ' + (data.orderId || '-') + '\n' +
+                'Item         : ' + (data.item || '-') + '\n' +
+                'Target      : ' + (data.target || '-') + '\n' +
+                'Tgl Kirim  : ' + (data.dateStr || '-') + '\n\n' +
+                'INFO PENGIRIM\n' + senderList + '\n' +
+                '------------------------------\n' +
+                'PENTING:\n' +
+                'Silakan add (tambah teman) akun\n' +
+                'di atas agar gift bisa dikirim.\n' +
+                '==============================';
+        }
+
+        var defaultTemplateA = 'Halo kak, mohon Add Friend akun ini: %SENDER_NICK% (ID: %SENDER_ID%) agar item bisa dikirim.\nPesanan: %ITEM% | Pembeli: %BUYER% | %DATE%';
+        var defaultTemplateAEn = 'Hello, please Add Friend this account: %SENDER_NICK% (ID: %SENDER_ID%) so we can send the item.\nOrder: %ITEM% | Buyer: %BUYER% | %DATE%';
+        var defaultTemplateB = 'Pesanan %ITEM% sudah dikirim. Terima kasih, %BUYER%.\n%DATE%';
+        var defaultTemplateBEn = 'Order %ITEM% has been sent. Thank you, %BUYER%.\n%DATE%';
+
+        function copyStrukA(lang) {
+            if (!currentReceiptCardData) return;
+            var tpl = lang === 'en' ? (receiptTemplates.a_en || '') : (receiptTemplates.a_id || '');
+            var text = tpl ? buildReceiptFromTemplate(tpl, currentReceiptCardData) : buildInfoPengirimanReceipt(lang, currentReceiptCardData);
+            navigator.clipboard.writeText(text).then(function() {
+                if (typeof Swal !== 'undefined') Swal.fire({ icon: 'success', title: 'Info Add Friend disalin!', toast: true, position: 'top-end', showConfirmButton: false, timer: 2000 });
+                else alert('Info Add Friend disalin!');
+            });
+        }
+        function copyStrukB(lang) {
+            if (!currentReceiptCardData) return;
+            var tpl = lang === 'en' ? (receiptTemplates.b_en || defaultTemplateBEn) : (receiptTemplates.b_id || defaultTemplateB);
+            var text = buildReceiptFromTemplate(tpl, currentReceiptCardData);
+            navigator.clipboard.writeText(text).then(function() {
+                if (typeof Swal !== 'undefined') Swal.fire({ icon: 'success', title: 'Bukti kirim disalin!', toast: true, position: 'top-end', showConfirmButton: false, timer: 2000 });
+                else alert('Bukti kirim disalin!');
+            });
+        }
+        document.getElementById('btnCopyStrukAId').addEventListener('click', function() { copyStrukA('id'); });
+        document.getElementById('btnCopyStrukAEn').addEventListener('click', function() { copyStrukA('en'); });
+        document.getElementById('btnCopyStrukBId').addEventListener('click', function() { copyStrukB('id'); });
+        document.getElementById('btnCopyStrukBEn').addEventListener('click', function() { copyStrukB('en'); });
+
+        document.querySelector('.btn-delay-sheet').addEventListener('click', function(e) {
+            e.preventDefault();
+            var days = prompt('Tunda berapa hari?', '7');
+            if (days != null && days.trim() !== '') {
+                var num = parseInt(days, 10);
+                if (num >= 1) {
+                    document.getElementById('formDelayDays').value = num;
+                    document.getElementById('formDelay').submit();
+                }
+            }
+        });
+
+        function copyToClipboard(text, successMsg) {
+            navigator.clipboard.writeText(text).then(function() {
+                if (typeof Swal !== 'undefined') Swal.fire({ icon: 'success', title: successMsg, toast: true, position: 'top-end', showConfirmButton: false, timer: 2000 });
+            }).catch(function(err) { alert('Gagal menyalin'); });
+        }
+
+        function showStrukOptions(orderId, item, createdAt, buyerData, adminNick, adminId) {
+            if (typeof Swal === 'undefined') { generateStruk('id', orderId, item, createdAt, buyerData, adminNick, adminId); return; }
+            Swal.fire({ title: 'Pilih Bahasa', showCancelButton: true, showDenyButton: true, confirmButtonText: 'Indonesia', denyButtonText: 'English', cancelButtonText: 'Batal' })
+                .then(function(r) {
+                    if (r.isConfirmed) generateStruk('id', orderId, item, createdAt, buyerData, adminNick, adminId);
+                    else if (r.isDenied) generateStruk('en', orderId, item, createdAt, buyerData, adminNick, adminId);
+                });
+        }
+
+        function generateStruk(lang, orderId, item, createdAt, buyerData, adminNickStr, adminIdStr) {
+            var dateObj = new Date(createdAt);
+            var wibTime = dateObj.getTime() + (7 * 3600000);
+            var targetDate = new Date(wibTime);
+            targetDate.setUTCDate(targetDate.getUTCDate() + (targetDate.getUTCHours() >= 15 ? 8 : 7));
+            var d = targetDate.getUTCDate(), m = targetDate.getUTCMonth() + 1, y = targetDate.getUTCFullYear();
+            var dateString = lang === 'id' ? d + '/' + m + '/' + y + ', pukul 15:00 WIB' : m + '/' + d + '/' + y + ', 08:00 UTC';
+            var nicks = (adminNickStr || '').split(','), ids = (adminIdStr || '').split(',');
+            var senderList = nicks.length === 1 ? 'Nick : ' + nicks[0] + '\nID   : ' + (ids[0] || '-') : nicks.map(function(n, i) { return (i+1) + '. Nick : ' + n + '\n   ID   : ' + (ids[i] || '-'); }).join('\n');
+            var text = lang === 'id' ? '==============================\n      RINCIAN PEMESANAN\n==============================\n\nDATA PESANAN\nNo.           : ' + orderId + '\nItem         : ' + item + '\nTarget      : ' + buyerData + '\nTgl Kirim  : ' + dateString + '\n\nINFO PENGIRIM\n' + senderList + '\n------------------------------\nPENTING:\nSilakan add (tambah teman) akun\ndi atas agar gift bisa dikirim.\n==============================' : '==============================\n      ORDER DETAILS\n==============================\n\nORDER DATA\nNo.           : ' + orderId + '\nItem         : ' + item + '\nTarget      : ' + buyerData + '\nShip date : ' + dateString + '\n\nSENDER INFO\n' + senderList + '\n------------------------------\nIMPORTANT:\nPlease add the accounts above.\n==============================';
+            copyToClipboard(text, lang === 'id' ? 'Struk disalin!' : 'Receipt copied!');
+        }
+
+        function showSentInfoOptions(orderId, item, targetData) {
+            if (typeof Swal === 'undefined') { generateSentInfo('id', orderId, item, targetData); return; }
+            Swal.fire({ title: 'Info Dikirim', showCancelButton: true, showDenyButton: true, confirmButtonText: 'Indonesia', denyButtonText: 'English' })
+                .then(function(r) {
+                    if (r.isConfirmed) generateSentInfo('id', orderId, item, targetData);
+                    else if (r.isDenied) generateSentInfo('en', orderId, item, targetData);
+                });
+        }
+
+        function generateSentInfo(lang, orderId, item, targetData) {
+            var idx = (targetData || '').indexOf(')');
+            var finalTarget = idx !== -1 ? (targetData.substring(idx + 1).trim() + ' ' + targetData.substring(0, idx + 1).trim()) : targetData;
+            var text = lang === 'id' ? 'Halo Kak,\nPesanan ' + item + ' (' + orderId + ') telah dikirim.\nDikirim ke: ' + finalTarget + '\n\nTerima kasih!' : 'Hello,\nOrder ' + item + ' (' + orderId + ') has been sent.\nDelivered to: ' + finalTarget + '\n\nThank you!';
+            copyToClipboard(text, 'Info disalin!');
+        }
+    </script>
+    <%- include('./bottom_nav') %>
+</body>
+</html>

@@ -1,0 +1,25 @@
+#!/bin/bash
+# Konfigurasi
+SOURCE=~/digiflazz
+DEST=/sdcard/digiflazz
+
+# Warna
+H="\033[92m"
+K="\033[93m"
+P="\033[0m"
+
+echo -e "${K}🔄 Sedang memindahkan data: TERMUX ➡️ SDCARD...${P}"
+
+# Cek apakah folder asal ada
+if [ ! -d "$SOURCE" ]; then
+    echo "❌ Folder $SOURCE tidak ditemukan!"
+    exit 1
+fi
+
+# Buat folder tujuan jika belum ada
+mkdir -p "$DEST"
+
+# Proses Copy (Force & Recursive)
+cp -rf "$SOURCE/"* "$DEST/"
+
+echo -e "${H}✅ SELESAI! Data sudah diamankan di: $DEST${P}"

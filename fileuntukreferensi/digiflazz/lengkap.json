@@ -1,0 +1,1685 @@
+{
+  "lastIndex": 1,
+  "accounts": [
+    {
+      "id": "1599704184(4458)",
+      "nick": "arda1",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1601810630(4457)",
+      "nick": "arda2",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1604784751(4458)",
+      "nick": "arda3",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1604787098(4459)",
+      "nick": "arda4",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1604787894(4457)",
+      "nick": "arda5",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1604788614(4459)",
+      "nick": "arda6",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1604789527(4458)",
+      "nick": "arda7",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1604792161(4457)",
+      "nick": "arda8",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1593004323(4459)",
+      "nick": "arda9",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1604793871(4458)",
+      "nick": "arda10",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1604795431(4457)",
+      "nick": "arda11",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1604796335(4458)",
+      "nick": "arda12",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1618219204(4460)",
+      "nick": "arda13",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1618222661(4461)",
+      "nick": "arda14",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1619808529(4463)",
+      "nick": "arda15",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1620013650(4461)",
+      "nick": "arda16",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1620538906(4462)",
+      "nick": "arda17",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1626591839(4465)",
+      "nick": "arda18",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1629923193(4465)",
+      "nick": "arda19",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1629927355(4465)",
+      "nick": "arda20",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1630616659(4465)",
+      "nick": "arda21",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1630620354(4464)",
+      "nick": "arda22",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1631121792(4465)",
+      "nick": "arda23",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1631133089(4464)",
+      "nick": "arda24",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1631608770(4464)",
+      "nick": "arda25",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1631611825(4464)",
+      "nick": "arda26",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1634891098(4464)",
+      "nick": "arda27",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1634895863(4464)",
+      "nick": "arda28",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1635553320(4465)",
+      "nick": "arda29",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1635557168(4465)",
+      "nick": "arda30",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1636129525(4465)",
+      "nick": "arda31",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1636134837(4466)",
+      "nick": "arda32",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1639478101(4468)",
+      "nick": "arda33",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1639480671(4466)",
+      "nick": "arda34",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1639485368(4468)",
+      "nick": "arda35",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1639489049(4466)",
+      "nick": "arda36",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1640161763(4467)",
+      "nick": "arda37",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1640181111(4468)",
+      "nick": "arda38",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1640185345(4467)",
+      "nick": "arda39",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1640188767(4468)",
+      "nick": "arda40",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1664156823(4472)",
+      "nick": "arda41",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1664158048(4471)",
+      "nick": "arda42",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1498552249(1642)",
+      "nick": "tacer1",
+      "diamond": -57,
+      "wdp_days": 5
+    },
+    {
+      "id": "1499991569(1642)",
+      "nick": "tacer2",
+      "diamond": -53,
+      "wdp_days": 13
+    },
+    {
+      "id": "1501455217(1647)",
+      "nick": "tacer3",
+      "diamond": -59,
+      "wdp_days": 13
+    },
+    {
+      "id": "1502725187(1644)",
+      "nick": "tacer4",
+      "diamond": 122,
+      "wdp_days": 15
+    },
+    {
+      "id": "1504474428(1646)",
+      "nick": "tacer5",
+      "diamond": -68,
+      "wdp_days": 13
+    },
+    {
+      "id": "1504947457(1645)",
+      "nick": "tacer6",
+      "diamond": -120,
+      "wdp_days": 13
+    },
+    {
+      "id": "1504965374(1646)",
+      "nick": "tacer7",
+      "diamond": 103,
+      "wdp_days": 1
+    },
+    {
+      "id": "1508495299(1646)",
+      "nick": "tacer8",
+      "diamond": -100,
+      "wdp_days": 13
+    },
+    {
+      "id": "1491092721(1640)",
+      "nick": "tacer9",
+      "diamond": -79,
+      "wdp_days": 13
+    },
+    {
+      "id": "1521492594(1652)",
+      "nick": "tacer10",
+      "diamond": -96,
+      "wdp_days": 13
+    },
+    {
+      "id": "1522525866(1650)",
+      "nick": "tacer11",
+      "diamond": -53,
+      "wdp_days": 13
+    },
+    {
+      "id": "1523248276(1653)",
+      "nick": "tacer12",
+      "diamond": -59,
+      "wdp_days": 5
+    },
+    {
+      "id": "1523657449(1654)",
+      "nick": "tacer13",
+      "diamond": -75,
+      "wdp_days": 13
+    },
+    {
+      "id": "1523887795(1654)",
+      "nick": "tacer14",
+      "diamond": -120,
+      "wdp_days": 13
+    },
+    {
+      "id": "1523898137(1651)",
+      "nick": "tacer15",
+      "diamond": -103,
+      "wdp_days": 14
+    },
+    {
+      "id": "1524045185(1655)",
+      "nick": "tacer16",
+      "diamond": -67,
+      "wdp_days": 14
+    },
+    {
+      "id": "1524712903(1654)",
+      "nick": "tacer17",
+      "diamond": 61,
+      "wdp_days": 0
+    },
+    {
+      "id": "1524713749(1653)",
+      "nick": "tacer18",
+      "diamond": -32,
+      "wdp_days": 5
+    },
+    {
+      "id": "1524714358(1652)",
+      "nick": "tacer19",
+      "diamond": 60,
+      "wdp_days": 0
+    },
+    {
+      "id": "1524715080(1654)",
+      "nick": "tacer20",
+      "diamond": -59,
+      "wdp_days": 5
+    },
+    {
+      "id": "1524715707(1655)",
+      "nick": "tacer21",
+      "diamond": 161,
+      "wdp_days": 7
+    },
+    {
+      "id": "1528173579(1655)",
+      "nick": "tacer22",
+      "diamond": 21,
+      "wdp_days": 5
+    },
+    {
+      "id": "1528183892(1652)",
+      "nick": "tacer23",
+      "diamond": 0,
+      "wdp_days": 0
+    },
+    {
+      "id": "1535954596(1658)",
+      "nick": "tacer24",
+      "diamond": 1,
+      "wdp_days": 0
+    },
+    {
+      "id": "1535955126(1655)",
+      "nick": "tacer25",
+      "diamond": 60,
+      "wdp_days": 0
+    },
+    {
+      "id": "1535955711(1654)",
+      "nick": "tacer26",
+      "diamond": -89,
+      "wdp_days": 5
+    },
+    {
+      "id": "1479840519(1637)",
+      "nick": "tacer27",
+      "diamond": 69,
+      "wdp_days": 0
+    }
+  ],
+  "logGroupId": "120363420236240430@g.us",
+  "adminGroupId": "",
+  "lastWdpCheck": "2026-01-19",
+  "promoGroupId": "120363397592963802@g.us",
+  "active_orders": [
+    {
+      "id": "OD000000152187902 ",
+      "item_name": "1x Starlight",
+      "target_data": "1174688614 (11369) スヴェン",
+      "target_id_search": "1174688614",
+      "buyer_name": "Joshua Aguilar",
+      "executor": "tacer1",
+      "executor_id": "1498552249(1642)",
+      "nominal": 300,
+      "created_at": 1768656003090,
+      "due_date": 1769260803090,
+      "status": "PENDING"
+    },
+    {
+      "id": "OD000000152199359",
+      "item_name": "1x Starlight",
+      "target_data": "762900359 (10456) all of the stars",
+      "target_id_search": "762900359",
+      "buyer_name": "heven",
+      "executor": "tacer12",
+      "executor_id": "1523248276(1653)",
+      "nominal": 300,
+      "created_at": 1768700285123,
+      "due_date": 1769305085123,
+      "status": "PENDING"
+    },
+    {
+      "id": "OD000000152199454",
+      "item_name": "1x Starlight",
+      "target_data": "701922971 (10293) ɴʏx♡",
+      "target_id_search": "701922971",
+      "buyer_name": "heven",
+      "executor": "tacer18",
+      "executor_id": "1524713749(1653)",
+      "nominal": 300,
+      "created_at": 1768700359063,
+      "due_date": 1769305159063,
+      "status": "PENDING"
+    },
+    {
+      "id": "OD000000152199509",
+      "item_name": "1x Starlight",
+      "target_data": "1803183116 (14695) ジェン",
+      "target_id_search": "1803183116",
+      "buyer_name": "haven",
+      "executor": "tacer20",
+      "executor_id": "1524715080(1654)",
+      "nominal": 300,
+      "created_at": 1768700480577,
+      "due_date": 1769305280577,
+      "status": "PENDING"
+    },
+    {
+      "id": "OD000000152199627",
+      "item_name": "1x Starlight",
+      "target_data": "610752049 (10101) kira",
+      "target_id_search": "610752049",
+      "buyer_name": "haven",
+      "executor": "tacer22",
+      "executor_id": "1528173579(1655)",
+      "nominal": 300,
+      "created_at": 1768700554101,
+      "due_date": 1769305354101,
+      "status": "PENDING"
+    },
+    {
+      "id": "OD000000152199682",
+      "item_name": "1x Starlight",
+      "target_data": "1590697786 (11900) Mixxy⚚",
+      "target_id_search": "1590697786",
+      "buyer_name": "heven",
+      "executor": "tacer26",
+      "executor_id": "1535955711(1654)",
+      "nominal": 300,
+      "created_at": 1768700644249,
+      "due_date": 1769305444249,
+      "status": "PENDING"
+    },
+    {
+      "id": "OD000000152225952",
+      "item_name": "1x Starlight",
+      "target_data": "1064500486 (11129) nikkie",
+      "target_id_search": "1064500486",
+      "buyer_name": "heven",
+      "executor": "tacer2",
+      "executor_id": "1499991569(1642)",
+      "nominal": 300,
+      "created_at": 1768783278424,
+      "due_date": 1769388078424,
+      "status": "PENDING"
+    },
+    {
+      "id": "OD000000152226371",
+      "item_name": "1x Starlight",
+      "target_data": "21707480 (3031) Akira神様.",
+      "target_id_search": "21707480",
+      "buyer_name": "heven",
+      "executor": "tacer3",
+      "executor_id": "1501455217(1647)",
+      "nominal": 300,
+      "created_at": 1768783526157,
+      "due_date": 1769388326157,
+      "status": "PENDING"
+    },
+    {
+      "id": "OD000000152226371",
+      "item_name": "1x Starlight",
+      "target_data": "21707480 (3031) Akira神様.",
+      "target_id_search": "21707480",
+      "buyer_name": "heven",
+      "executor": "tacer5",
+      "executor_id": "1504474428(1646)",
+      "nominal": 300,
+      "created_at": 1768783548788,
+      "due_date": 1769388348788,
+      "status": "PENDING"
+    },
+    {
+      "id": "OD000000152226508",
+      "item_name": "1x Starlight",
+      "target_data": "1126424077 (11268) ᴱⁿᵃ",
+      "target_id_search": "1126424077",
+      "buyer_name": "heven",
+      "executor": "tacer6",
+      "executor_id": "1504947457(1645)",
+      "nominal": 300,
+      "created_at": 1768783744437,
+      "due_date": 1769388544437,
+      "status": "PENDING"
+    },
+    {
+      "id": "OD000000152226616",
+      "item_name": "1x Starlight",
+      "target_data": "1507281158 (11736) <3Kawaii:3",
+      "target_id_search": "1507281158",
+      "buyer_name": "heven",
+      "executor": "tacer8",
+      "executor_id": "1508495299(1646)",
+      "nominal": 300,
+      "created_at": 1768783839957,
+      "due_date": 1769388639957,
+      "status": "PENDING"
+    },
+    {
+      "id": "OD000000152249215",
+      "item_name": "1x Starlight",
+      "target_data": "1057863457 (6503) Mafia Queen",
+      "target_id_search": "1057863457",
+      "buyer_name": "Joshua Aguilar",
+      "executor": "tacer9",
+      "executor_id": "1491092721(1640)",
+      "nominal": 300,
+      "created_at": 1768784260561,
+      "due_date": 1769389060561,
+      "status": "PENDING"
+    },
+    {
+      "id": "OD000000152249485",
+      "item_name": "1x Starlight",
+      "target_data": "287059275 (3585) Tsumugi Rintaro",
+      "target_id_search": "287059275",
+      "buyer_name": "Joshua Aguilar",
+      "executor": "tacer10",
+      "executor_id": "1521492594(1652)",
+      "nominal": 300,
+      "created_at": 1768784331919,
+      "due_date": 1769389131919,
+      "status": "PENDING"
+    },
+    {
+      "id": "OD000000152249485",
+      "item_name": "1x Starlight",
+      "target_data": "287059275 (3585) Tsumugi Rintaro",
+      "target_id_search": "287059275",
+      "buyer_name": "Joshua Aguilar",
+      "executor": "tacer11",
+      "executor_id": "1522525866(1650)",
+      "nominal": 300,
+      "created_at": 1768784351867,
+      "due_date": 1769389151867,
+      "status": "PENDING"
+    },
+    {
+      "id": "OD000000152259769",
+      "item_name": "1x Starlight",
+      "target_data": "1006383229 (10986) Càrl",
+      "target_id_search": "1006383229",
+      "buyer_name": "heven",
+      "executor": "tacer13",
+      "executor_id": "1523657449(1654)",
+      "nominal": 300,
+      "created_at": 1768784484070,
+      "due_date": 1769389284070,
+      "status": "PENDING"
+    },
+    {
+      "id": "OD000000152259979",
+      "item_name": "1x Starlight",
+      "target_data": "625947920 (10146) Luciēn",
+      "target_id_search": "625947920",
+      "buyer_name": "heven",
+      "executor": "tacer14",
+      "executor_id": "1523887795(1654)",
+      "nominal": 300,
+      "created_at": 1768784579149,
+      "due_date": 1769389379149,
+      "status": "PENDING"
+    },
+    {
+      "id": "OD000000152305840",
+      "item_name": "1x Starlight",
+      "target_data": "1508777544 (11730) YAMATORO",
+      "target_id_search": "1508777544",
+      "buyer_name": "Brittzel Abanggan",
+      "executor": "tacer15",
+      "executor_id": "1523898137(1651)",
+      "nominal": 300,
+      "created_at": 1768827146275,
+      "due_date": 1769431946275,
+      "status": "PENDING"
+    },
+    {
+      "id": "OD000000152309291",
+      "item_name": "1x Starlight",
+      "target_data": "914388218 (10770) solesselle",
+      "target_id_search": "914388218",
+      "buyer_name": "Solace",
+      "executor": "tacer16",
+      "executor_id": "1524045185(1655)",
+      "nominal": 300,
+      "created_at": 1768828659357,
+      "due_date": 1769433459357,
+      "status": "PENDING"
+    }
+  ],
+  "history_orders": [
+    {
+      "id": "OD000000152249215",
+      "item_name": "1x Starlight",
+      "target_data": "1057863457 (6503) Mafia Queen",
+      "target_id_search": "1057863457",
+      "buyer_name": "Joshua Aguilar",
+      "executor": "tacer10",
+      "executor_id": "1521492594(1652)",
+      "nominal": 300,
+      "created_at": 1768784030153,
+      "due_date": 1769388830153,
+      "status": "CANCELLED",
+      "finished_at": 1768784209704
+    },
+    {
+      "id": "OD000000152249215",
+      "item_name": "1x Starlight",
+      "target_data": "1057863457 (6503) Mafia Queen",
+      "target_id_search": "1057863457",
+      "buyer_name": "Joshua Aguilar",
+      "executor": "tacer9",
+      "executor_id": "1491092721(1640)",
+      "nominal": 300,
+      "created_at": 1768784000016,
+      "due_date": 1769388800016,
+      "status": "CANCELLED",
+      "finished_at": 1768784203595
+    },
+    {
+      "id": "OD000000152199509 ",
+      "item_name": "1x Starlight",
+      "target_data": "1803183116 (14695) ジェン",
+      "target_id_search": "1803183116",
+      "buyer_name": "heven",
+      "executor": "tacer12",
+      "executor_id": "1523248276(1653)",
+      "nominal": 300,
+      "created_at": 1768667279355,
+      "due_date": 1769272079355,
+      "status": "CANCELLED",
+      "finished_at": 1768700244147
+    },
+    {
+      "id": "OD000000151757303",
+      "item_name": "1x National Flag Card",
+      "target_data": "78838106 (78838) 2148 renz prtama",
+      "target_id_search": "78838106",
+      "buyer_name": "Pelanggan Itemku",
+      "executor": "tacer27",
+      "executor_id": "1479840519(1637)",
+      "nominal": 300,
+      "created_at": 1768003920000,
+      "due_date": 1768608720000,
+      "status": "DONE",
+      "finished_at": 1768700032082
+    },
+    {
+      "id": "OD000000151671212",
+      "item_name": "1x Starlight",
+      "target_data": "862229389 (86222) 10658 Sè",
+      "target_id_search": "862229389",
+      "buyer_name": "Pelanggan Itemku",
+      "executor": "tacer26",
+      "executor_id": "1535955711(1654)",
+      "nominal": 300,
+      "created_at": 1767876840000,
+      "due_date": 1768481640000,
+      "status": "DONE",
+      "finished_at": 1768488316028
+    },
+    {
+      "id": "OD000000151581934",
+      "item_name": "1x Starlight",
+      "target_data": "1488760868 (14887) 14322 愛",
+      "target_id_search": "1488760868",
+      "buyer_name": "Pelanggan Itemku",
+      "executor": "tacer24",
+      "executor_id": "1535954596(1658)",
+      "nominal": 300,
+      "created_at": 1767711660000,
+      "due_date": 1768316460000,
+      "status": "DONE",
+      "finished_at": 1768385496043
+    },
+    {
+      "id": "OD000000151577687",
+      "item_name": "1x Starlight",
+      "target_data": "1299363745 (12993) 14109 fw",
+      "target_id_search": "1299363745",
+      "buyer_name": "Pelanggan Itemku",
+      "executor": "tacer23",
+      "executor_id": "1528183892(1652)",
+      "nominal": 300,
+      "created_at": 1767711480000,
+      "due_date": 1768316280000,
+      "status": "DONE",
+      "finished_at": 1768357686157
+    },
+    {
+      "id": "OD000000151427388",
+      "item_name": "1x Starlight",
+      "target_data": "1299363745 (12993) 14109   fw",
+      "target_id_search": "1299363745",
+      "buyer_name": "Pelanggan Itemku",
+      "executor": "tacer22",
+      "executor_id": "1528173579(1655)",
+      "nominal": 300,
+      "created_at": 1767691560000,
+      "due_date": 1768296360000,
+      "status": "DONE",
+      "finished_at": 1768351898017
+    },
+    {
+      "id": "0D27373782",
+      "item_name": "3x Starlight",
+      "target_data": "797533444 (12172) Rifqi",
+      "target_id_search": "797533444",
+      "buyer_name": "Ld",
+      "executor": "arda1",
+      "executor_id": "1599704184(4458)",
+      "nominal": 300,
+      "created_at": 1768330604953,
+      "due_date": 1768935404953,
+      "status": "CANCELLED",
+      "finished_at": 1768330630621
+    },
+    {
+      "id": "0D27373782",
+      "item_name": "1x Starlight",
+      "target_data": "797533444 (12172) Zona",
+      "target_id_search": "797533444",
+      "buyer_name": "Leona",
+      "executor": "arda1",
+      "executor_id": "1599704184(4458)",
+      "nominal": 300,
+      "created_at": 1768329762586,
+      "due_date": 1768934562586,
+      "status": "CANCELLED",
+      "finished_at": 1768329784574
+    },
+    {
+      "id": "0D27373782",
+      "item_name": "1x Starlight",
+      "target_data": "797533444",
+      "target_id_search": "797533444",
+      "buyer_name": "Vinci",
+      "executor": "arda1",
+      "executor_id": "1599704184(4458)",
+      "nominal": 300,
+      "created_at": 1768329004600,
+      "due_date": 1768933804600,
+      "status": "CANCELLED",
+      "finished_at": 1768329737327
+    },
+    {
+      "id": "0D27373782",
+      "item_name": "1x Starlight",
+      "target_data": "797533444",
+      "buyer_name": "Rifqi",
+      "executor": "arda1",
+      "nominal": 300,
+      "created_at": 1768325382878,
+      "due_date": 1768930182878,
+      "status": "CANCELLED",
+      "finished_at": 1768326862187
+    },
+    {
+      "id": "OLD-1768003902617",
+      "item_name": "1x Starlight",
+      "target_data": "78838106 (78838) 2148 renz prtama",
+      "target_id_search": "78838106",
+      "buyer_name": "000000151757303",
+      "executor": "tacer27",
+      "executor_id": "1479840519(1637)",
+      "nominal": 300,
+      "created_at": 1768003902617,
+      "finished_at": 1768003902617,
+      "status": "DONE_MIGRATED"
+    },
+    {
+      "id": "OLD-1767876865271",
+      "item_name": "1x Starlight",
+      "target_data": "862229389 (86222) 10658 Sè",
+      "target_id_search": "862229389",
+      "buyer_name": "000000151671212",
+      "executor": "tacer26",
+      "executor_id": "1535955711(1654)",
+      "nominal": 300,
+      "created_at": 1767876865271,
+      "finished_at": 1767876865271,
+      "status": "DONE_MIGRATED"
+    },
+    {
+      "id": "OLD-1767711703989",
+      "item_name": "1x Starlight",
+      "target_data": "1488760868 (14887) 14322 愛",
+      "target_id_search": "1488760868",
+      "buyer_name": "000000151581934",
+      "executor": "tacer24",
+      "executor_id": "1535954596(1658)",
+      "nominal": 300,
+      "created_at": 1767711703989,
+      "finished_at": 1767711703989,
+      "status": "DONE_MIGRATED"
+    },
+    {
+      "id": "OLD-1767711531086",
+      "item_name": "1x Starlight",
+      "target_data": "1299363745 (12993) 14109 fw",
+      "target_id_search": "1299363745",
+      "buyer_name": "000000151577687",
+      "executor": "tacer23",
+      "executor_id": "1528183892(1652)",
+      "nominal": 300,
+      "created_at": 1767711531086,
+      "finished_at": 1767711531086,
+      "status": "DONE_MIGRATED"
+    },
+    {
+      "id": "OLD-1767691601307",
+      "item_name": "1x Starlight",
+      "target_data": "1299363745 (12993) 14109   fw",
+      "target_id_search": "1299363745",
+      "buyer_name": "000000151427388",
+      "executor": "tacer22",
+      "executor_id": "1528173579(1655)",
+      "nominal": 300,
+      "created_at": 1767691601307,
+      "finished_at": 1767691601307,
+      "status": "DONE_MIGRATED"
+    },
+    {
+      "id": "OLD-1767691376526",
+      "item_name": "1x Starlight",
+      "target_data": "797533444 (79753) ",
+      "target_id_search": "797533444",
+      "buyer_name": "6282185507174",
+      "executor": "tacer7",
+      "executor_id": "1504965374(1646)",
+      "nominal": 300,
+      "created_at": 1767691376526,
+      "finished_at": 1767691376526,
+      "status": "DONE_MIGRATED"
+    },
+    {
+      "id": "OLD-1767624071760",
+      "item_name": "1x Starlight",
+      "target_data": "18485 (18485) 1759221166  xTam",
+      "target_id_search": "18485",
+      "buyer_name": "000000151522723",
+      "executor": "tacer16",
+      "executor_id": "1524045185(1655)",
+      "nominal": 300,
+      "created_at": 1767624071760,
+      "finished_at": 1767624071760,
+      "status": "DONE_MIGRATED"
+    },
+    {
+      "id": "OLD-1767605881842",
+      "item_name": "1x Starlight",
+      "target_data": "17042 (17042) 1894381490  sᴀɪʀᴇɴ",
+      "target_id_search": "17042",
+      "buyer_name": "000000151499582",
+      "executor": "tacer13",
+      "executor_id": "1523657449(1654)",
+      "nominal": 300,
+      "created_at": 1767605881842,
+      "finished_at": 1767605881842,
+      "status": "DONE_MIGRATED"
+    },
+    {
+      "id": "OLD-1767604135133",
+      "item_name": "1x Starlight",
+      "target_data": "15321 (15321) 1293045498 bang gip alok",
+      "target_id_search": "15321",
+      "buyer_name": "000000151499256",
+      "executor": "tacer12",
+      "executor_id": "1523248276(1653)",
+      "nominal": 300,
+      "created_at": 1767604135133,
+      "finished_at": 1767604135133,
+      "status": "DONE_MIGRATED"
+    },
+    {
+      "id": "OLD-1767601572349",
+      "item_name": "1x Starlight",
+      "target_data": "13163 (13163) 1039258636 Trytobetter-mus",
+      "target_id_search": "13163",
+      "buyer_name": "000000151496342",
+      "executor": "tacer11",
+      "executor_id": "1522525866(1650)",
+      "nominal": 300,
+      "created_at": 1767601572349,
+      "finished_at": 1767601572349,
+      "status": "DONE_MIGRATED"
+    },
+    {
+      "id": "OLD-1767594636976",
+      "item_name": "1x Starlight",
+      "target_data": "13067 (13067) 1017080487 Dane*1234",
+      "target_id_search": "13067",
+      "buyer_name": "000000151488849",
+      "executor": "tacer4",
+      "executor_id": "1502725187(1644)",
+      "nominal": 300,
+      "created_at": 1767594636976,
+      "finished_at": 1767594636976,
+      "status": "DONE_MIGRATED"
+    }
+  ],
+  "audit_log": [
+    {
+      "time": "19/1/2026, 20.17.39",
+      "action": "NEW_ORDER",
+      "details": "Order OD000000152309291 via tacer16"
+    },
+    {
+      "time": "19/1/2026, 20.17.17",
+      "action": "MANUAL_EDIT",
+      "details": "Edit tacer16: DM 73->233, WDP -> 14"
+    },
+    {
+      "time": "19/1/2026, 19.52.26",
+      "action": "NEW_ORDER",
+      "details": "Order OD000000152305840 via tacer15"
+    },
+    {
+      "time": "19/1/2026, 19.51.56",
+      "action": "MANUAL_EDIT",
+      "details": "Edit tacer15: DM 37->197, WDP -> 14"
+    },
+    {
+      "time": "19/1/2026, 08.02.59",
+      "action": "NEW_ORDER",
+      "details": "Order OD000000152259979 via tacer14"
+    },
+    {
+      "time": "19/1/2026, 08.01.24",
+      "action": "NEW_ORDER",
+      "details": "Order OD000000152259769 via tacer13"
+    },
+    {
+      "time": "19/1/2026, 07.59.11",
+      "action": "NEW_ORDER",
+      "details": "Order OD000000152249485 via tacer11"
+    },
+    {
+      "time": "19/1/2026, 07.58.51",
+      "action": "NEW_ORDER",
+      "details": "Order OD000000152249485 via tacer10"
+    },
+    {
+      "time": "19/1/2026, 07.57.40",
+      "action": "NEW_ORDER",
+      "details": "Order OD000000152249215 via tacer9"
+    },
+    {
+      "time": "19/1/2026, 07.56.49",
+      "action": "ORDER_CANCEL",
+      "details": "Refund 300 ke tacer10"
+    },
+    {
+      "time": "19/1/2026, 07.56.43",
+      "action": "ORDER_CANCEL",
+      "details": "Refund 300 ke tacer9"
+    },
+    {
+      "time": "19/1/2026, 07.53.50",
+      "action": "NEW_ORDER",
+      "details": "Order OD000000152249215 via tacer10"
+    },
+    {
+      "time": "19/1/2026, 07.53.20",
+      "action": "NEW_ORDER",
+      "details": "Order OD000000152249215 via tacer9"
+    },
+    {
+      "time": "19/1/2026, 07.50.39",
+      "action": "NEW_ORDER",
+      "details": "Order OD000000152226616 via tacer8"
+    },
+    {
+      "time": "19/1/2026, 07.49.04",
+      "action": "NEW_ORDER",
+      "details": "Order OD000000152226508 via tacer6"
+    },
+    {
+      "time": "19/1/2026, 07.45.48",
+      "action": "NEW_ORDER",
+      "details": "Order OD000000152226371 via tacer5"
+    },
+    {
+      "time": "19/1/2026, 07.45.26",
+      "action": "NEW_ORDER",
+      "details": "Order OD000000152226371 via tacer3"
+    },
+    {
+      "time": "19/1/2026, 07.41.18",
+      "action": "NEW_ORDER",
+      "details": "Order OD000000152225952 via tacer2"
+    },
+    {
+      "time": "19/1/2026, 07.39.19",
+      "action": "MANUAL_EDIT",
+      "details": "Edit tacer14: DM 0->160, WDP -> 14"
+    },
+    {
+      "time": "19/1/2026, 07.39.11",
+      "action": "MANUAL_EDIT",
+      "details": "Edit tacer13: DM 45->205, WDP -> 14"
+    },
+    {
+      "time": "19/1/2026, 07.39.03",
+      "action": "MANUAL_EDIT",
+      "details": "Edit tacer11: DM 67->227, WDP -> 14"
+    },
+    {
+      "time": "19/1/2026, 07.38.56",
+      "action": "MANUAL_EDIT",
+      "details": "Edit tacer10: DM 24->184, WDP -> 14"
+    },
+    {
+      "time": "19/1/2026, 07.38.48",
+      "action": "MANUAL_EDIT",
+      "details": "Edit tacer9: DM 41->201, WDP -> 14"
+    },
+    {
+      "time": "19/1/2026, 07.38.41",
+      "action": "MANUAL_EDIT",
+      "details": "Edit tacer8: DM 20->180, WDP -> 14"
+    },
+    {
+      "time": "19/1/2026, 07.38.33",
+      "action": "MANUAL_EDIT",
+      "details": "Edit tacer6: DM 0->160, WDP -> 14"
+    },
+    {
+      "time": "19/1/2026, 07.38.24",
+      "action": "MANUAL_EDIT",
+      "details": "Edit tacer5: DM 52->212, WDP -> 14"
+    },
+    {
+      "time": "19/1/2026, 07.38.12",
+      "action": "MANUAL_EDIT",
+      "details": "Edit tacer3: DM 61->221, WDP -> 14"
+    },
+    {
+      "time": "19/1/2026, 07.38.04",
+      "action": "MANUAL_EDIT",
+      "details": "Edit tacer2: DM 67->227, WDP -> 14"
+    },
+    {
+      "time": "18/1/2026, 08.44.04",
+      "action": "NEW_ORDER",
+      "details": "Order OD000000152199682 via tacer26"
+    },
+    {
+      "time": "18/1/2026, 08.42.34",
+      "action": "NEW_ORDER",
+      "details": "Order OD000000152199627 via tacer22"
+    },
+    {
+      "time": "18/1/2026, 08.41.20",
+      "action": "NEW_ORDER",
+      "details": "Order OD000000152199509 via tacer20"
+    },
+    {
+      "time": "18/1/2026, 08.39.19",
+      "action": "NEW_ORDER",
+      "details": "Order OD000000152199454 via tacer18"
+    },
+    {
+      "time": "18/1/2026, 08.38.05",
+      "action": "NEW_ORDER",
+      "details": "Order OD000000152199359 via tacer12"
+    },
+    {
+      "time": "18/1/2026, 08.37.24",
+      "action": "ORDER_CANCEL",
+      "details": "Refund 300 ke tacer12"
+    },
+    {
+      "time": "17/1/2026, 23.32.13",
+      "action": "MANUAL_EDIT",
+      "details": "Edit tacer26: DM 91->171, WDP -> 7"
+    },
+    {
+      "time": "17/1/2026, 23.32.01",
+      "action": "MANUAL_EDIT",
+      "details": "Edit tacer22: DM 201->281, WDP -> 7"
+    },
+    {
+      "time": "17/1/2026, 23.27.59",
+      "action": "NEW_ORDER",
+      "details": "Order OD000000152199509  via tacer12"
+    },
+    {
+      "time": "17/1/2026, 23.26.22",
+      "action": "MANUAL_EDIT",
+      "details": "Edit tacer20: DM 121->201, WDP -> 7"
+    },
+    {
+      "time": "17/1/2026, 23.25.58",
+      "action": "MANUAL_EDIT",
+      "details": "Edit tacer18: DM 148->228, WDP -> 7"
+    },
+    {
+      "time": "17/1/2026, 23.25.23",
+      "action": "MANUAL_EDIT",
+      "details": "Edit tacer12: DM 121->201, WDP -> 7"
+    },
+    {
+      "time": "17/1/2026, 20.20.56",
+      "action": "MANUAL_EDIT",
+      "details": "Edit tacer1: DM -177->-97, WDP -> 7"
+    },
+    {
+      "time": "17/1/2026, 20.20.03",
+      "action": "NEW_ORDER",
+      "details": "Order OD000000152187902  via tacer1"
+    },
+    {
+      "time": "14/1/2026, 22.26.17",
+      "action": "MANUAL_EDIT",
+      "details": "Edit tacer27: DM 9->29, WDP -> 2"
+    },
+    {
+      "time": "14/1/2026, 22.26.13",
+      "action": "MANUAL_EDIT",
+      "details": "Edit tacer26: DM 51->71, WDP -> 1"
+    },
+    {
+      "time": "14/1/2026, 22.26.07",
+      "action": "MANUAL_EDIT",
+      "details": "Edit tacer21: DM 61->81, WDP -> 11"
+    },
+    {
+      "time": "14/1/2026, 22.26.01",
+      "action": "MANUAL_EDIT",
+      "details": "Edit tacer7: DM 3->23, WDP -> 5"
+    },
+    {
+      "time": "14/1/2026, 22.25.50",
+      "action": "MANUAL_EDIT",
+      "details": "Edit tacer4: DM 22->42, WDP -> 19"
+    },
+    {
+      "time": "14/1/2026, 08.41.30",
+      "action": "MANUAL_EDIT",
+      "details": "Edit arda1: DM 160->0, WDP -> 0"
+    },
+    {
+      "time": "14/1/2026, 08.41.18",
+      "action": "MANUAL_EDIT",
+      "details": "Edit arda1: DM 100->160, WDP -> 7"
+    },
+    {
+      "time": "14/1/2026, 08.40.59",
+      "action": "MANUAL_EDIT",
+      "details": "Edit arda1: DM 0->100, WDP -> 10"
+    }
+  ],
+  "priceHistory": [
+    {
+      "date": "19/1/2026, 20.56.44",
+      "name": "Hasil Scan Starlight Card",
+      "lowPrice": 32900,
+      "competitors": 54,
+      "myPrice": 32900,
+      "myRank": "#2",
+      "url": "https://api-gateway.itemku.com/v2/product/search?is_include_game=1&is_include_item_type=1&is_include_item_info_group=0&is_include_item_info=1&is_include_order_record=1&is_from_web=1&exclude_sharing_account_eligible=1&use_simple_pagination=1&per_page=60&page=1&sort=cheap&is_default_product_list=0&is_auto_delivery_first=0&is_enough_stock=1&platform_id=2&query=starlight%20card&is_exclusive=false&is_include_instant_delivery=true&country_codes[]=ID"
+    },
+    {
+      "date": "19/1/2026, 20.33.28",
+      "name": "Hasil Scan Starlight Card",
+      "lowPrice": 32900,
+      "competitors": 53,
+      "myPrice": 32900,
+      "myRank": "#2",
+      "url": "https://api-gateway.itemku.com/v2/product/search?is_include_game=1&is_include_item_type=1&is_include_item_info_group=0&is_include_item_info=1&is_include_order_record=1&is_from_web=1&exclude_sharing_account_eligible=1&use_simple_pagination=1&per_page=60&page=1&sort=cheap&is_default_product_list=0&is_auto_delivery_first=0&is_enough_stock=1&platform_id=2&query=starlight%20card&is_exclusive=false&is_include_instant_delivery=true&country_codes[]=ID"
+    },
+    {
+      "date": "19/1/2026, 19.58.00",
+      "name": "Hasil Scan Starlight Card",
+      "lowPrice": 33000,
+      "competitors": 53,
+      "myPrice": 33400,
+      "myRank": "#4",
+      "url": "https://api-gateway.itemku.com/v2/product/search?is_include_game=1&is_include_item_type=1&is_include_item_info_group=0&is_include_item_info=1&is_include_order_record=1&is_from_web=1&exclude_sharing_account_eligible=1&use_simple_pagination=1&per_page=60&page=1&sort=cheap&is_default_product_list=0&is_auto_delivery_first=0&is_enough_stock=1&platform_id=2&query=starlight%20card&is_exclusive=false&is_include_instant_delivery=true&country_codes[]=ID"
+    },
+    {
+      "date": "19/1/2026, 19.57.35",
+      "name": "Hasil Scan Starlight Card",
+      "lowPrice": 33000,
+      "competitors": 53,
+      "myPrice": 33400,
+      "myRank": "#4",
+      "url": "https://api-gateway.itemku.com/v2/product/search?is_include_game=1&is_include_item_type=1&is_include_item_info_group=0&is_include_item_info=1&is_include_order_record=1&is_from_web=1&exclude_sharing_account_eligible=1&use_simple_pagination=1&per_page=60&page=1&sort=cheap&is_default_product_list=0&is_auto_delivery_first=0&is_enough_stock=1&platform_id=2&query=starlight%20card&is_exclusive=false&is_include_instant_delivery=true&country_codes[]=ID"
+    },
+    {
+      "date": "19/1/2026, 19.57.18",
+      "name": "Hasil Scan Starlight Card",
+      "lowPrice": 33000,
+      "competitors": 53,
+      "myPrice": 33400,
+      "myRank": "#4",
+      "url": "https://api-gateway.itemku.com/v2/product/search?is_include_game=1&is_include_item_type=1&is_include_item_info_group=0&is_include_item_info=1&is_include_order_record=1&is_from_web=1&exclude_sharing_account_eligible=1&use_simple_pagination=1&per_page=60&page=1&sort=cheap&is_default_product_list=0&is_auto_delivery_first=0&is_enough_stock=1&platform_id=2&query=starlight%20card&is_exclusive=false&is_include_instant_delivery=true&country_codes[]=ID"
+    },
+    {
+      "date": "19/1/2026, 19.55.30",
+      "name": "Hasil Scan Starlight Card",
+      "lowPrice": 33000,
+      "competitors": 53,
+      "myPrice": 33400,
+      "myRank": "#4",
+      "url": "https://api-gateway.itemku.com/v2/product/search?is_include_game=1&is_include_item_type=1&is_include_item_info_group=0&is_include_item_info=1&is_include_order_record=1&is_from_web=1&exclude_sharing_account_eligible=1&use_simple_pagination=1&per_page=60&page=1&sort=cheap&is_default_product_list=0&is_auto_delivery_first=0&is_enough_stock=1&platform_id=2&query=starlight%20card&is_exclusive=false&is_include_instant_delivery=true&country_codes[]=ID"
+    },
+    {
+      "date": "19/1/2026, 08.15.46",
+      "name": "Hasil Scan Starlight Card",
+      "lowPrice": 33000,
+      "competitors": 52,
+      "myPrice": 33400,
+      "myRank": "#4",
+      "url": "https://api-gateway.itemku.com/v2/product/search?is_include_game=1&is_include_item_type=1&is_include_item_info_group=0&is_include_item_info=1&is_include_order_record=1&is_from_web=1&exclude_sharing_account_eligible=1&use_simple_pagination=1&per_page=60&page=1&sort=cheap&is_default_product_list=0&is_auto_delivery_first=0&is_enough_stock=1&platform_id=2&query=starlight%20card&is_exclusive=false&is_include_instant_delivery=true&country_codes[]=ID"
+    },
+    {
+      "date": "18/1/2026, 08.49.03",
+      "name": "Hasil Scan Starlight Card",
+      "lowPrice": 33500,
+      "competitors": 53,
+      "myPrice": 33500,
+      "myRank": "#3",
+      "url": "https://api-gateway.itemku.com/v2/product/search?is_include_game=1&is_include_item_type=1&is_include_item_info_group=0&is_include_item_info=1&is_include_order_record=1&is_from_web=1&exclude_sharing_account_eligible=1&use_simple_pagination=1&per_page=60&page=1&sort=cheap&is_default_product_list=0&is_auto_delivery_first=0&is_enough_stock=1&platform_id=2&query=starlight%20card&is_exclusive=false&is_include_instant_delivery=true&country_codes[]=ID"
+    },
+    {
+      "date": "17/1/2026, 14.33.48",
+      "name": "Hasil Scan Starlight Card",
+      "lowPrice": 33500,
+      "competitors": 52,
+      "myPrice": 33500,
+      "myRank": "#3",
+      "url": "https://api-gateway.itemku.com/v2/product/search?is_include_game=1&is_include_item_type=1&is_include_item_info_group=0&is_include_item_info=1&is_include_order_record=1&is_from_web=1&exclude_sharing_account_eligible=1&use_simple_pagination=1&per_page=60&page=1&sort=cheap&is_default_product_list=0&is_auto_delivery_first=0&is_enough_stock=1&platform_id=2&query=starlight%20card&is_exclusive=false&is_include_instant_delivery=true&country_codes[]=ID"
+    },
+    {
+      "date": "17/1/2026, 11.54.32",
+      "name": "Hasil Scan Starlight Card",
+      "lowPrice": 33500,
+      "competitors": 51,
+      "myPrice": 33500,
+      "myRank": "#3",
+      "url": "https://api-gateway.itemku.com/v2/product/search?is_include_game=1&is_include_item_type=1&is_include_item_info_group=0&is_include_item_info=1&is_include_order_record=1&is_from_web=1&exclude_sharing_account_eligible=1&use_simple_pagination=1&per_page=60&page=1&sort=cheap&is_default_product_list=0&is_auto_delivery_first=0&is_enough_stock=1&platform_id=2&query=starlight%20card&is_exclusive=false&is_include_instant_delivery=true&country_codes[]=ID"
+    },
+    {
+      "date": "17/1/2026, 11.53.54",
+      "name": "Hasil Scan Starlight Card",
+      "lowPrice": 33500,
+      "competitors": 51,
+      "myPrice": 33500,
+      "myRank": "#3",
+      "url": "https://api-gateway.itemku.com/v2/product/search?is_include_game=1&is_include_item_type=1&is_include_item_info_group=0&is_include_item_info=1&is_include_order_record=1&is_from_web=1&exclude_sharing_account_eligible=1&use_simple_pagination=1&per_page=60&page=1&sort=cheap&is_default_product_list=0&is_auto_delivery_first=0&is_enough_stock=1&platform_id=2&query=starlight%20card&is_exclusive=false&is_include_instant_delivery=true&country_codes[]=ID"
+    },
+    {
+      "date": "17/1/2026, 11.51.46",
+      "name": "Hasil Scan Starlight Card",
+      "lowPrice": 33500,
+      "competitors": 51,
+      "myPrice": 33500,
+      "myRank": "#3",
+      "url": "https://api-gateway.itemku.com/v2/product/search?is_include_game=1&is_include_item_type=1&is_include_item_info_group=0&is_include_item_info=1&is_include_order_record=1&is_from_web=1&exclude_sharing_account_eligible=1&use_simple_pagination=1&per_page=60&page=1&sort=cheap&is_default_product_list=0&is_auto_delivery_first=0&is_enough_stock=1&platform_id=2&query=starlight%20card&is_exclusive=false&is_include_instant_delivery=true&country_codes[]=ID"
+    },
+    {
+      "date": "17/1/2026, 09.58.13",
+      "name": "Hasil Scan Starlight Card",
+      "lowPrice": 33500,
+      "competitors": 52,
+      "myPrice": 33500,
+      "myRank": "#3",
+      "url": "https://api-gateway.itemku.com/v2/product/search?is_include_game=1&is_include_item_type=1&is_include_item_info_group=0&is_include_item_info=1&is_include_order_record=1&is_from_web=1&exclude_sharing_account_eligible=1&use_simple_pagination=1&per_page=60&page=1&sort=cheap&is_default_product_list=0&is_auto_delivery_first=0&is_enough_stock=1&platform_id=2&query=starlight%20card&is_exclusive=false&is_include_instant_delivery=true&country_codes[]=ID"
+    },
+    {
+      "date": "17/1/2026, 09.07.54",
+      "name": "Hasil Scan Starlight Card",
+      "lowPrice": 33500,
+      "competitors": 52,
+      "myPrice": 33500,
+      "myRank": "#3",
+      "url": "https://api-gateway.itemku.com/v2/product/search?is_include_game=1&is_include_item_type=1&is_include_item_info_group=0&is_include_item_info=1&is_include_order_record=1&is_from_web=1&exclude_sharing_account_eligible=1&use_simple_pagination=1&per_page=60&page=1&sort=cheap&is_default_product_list=0&is_auto_delivery_first=0&is_enough_stock=1&platform_id=2&query=starlight%20card&is_exclusive=false&is_include_instant_delivery=true&country_codes[]=ID"
+    },
+    {
+      "date": "17/1/2026, 09.02.13",
+      "name": "Hasil Scan Starlight Card",
+      "lowPrice": 33500,
+      "competitors": 52,
+      "myPrice": 33500,
+      "myRank": "#3",
+      "url": "https://api-gateway.itemku.com/v2/product/search?is_include_game=1&is_include_item_type=1&is_include_item_info_group=0&is_include_item_info=1&is_include_order_record=1&is_from_web=1&exclude_sharing_account_eligible=1&use_simple_pagination=1&per_page=60&page=1&sort=cheap&is_default_product_list=0&is_auto_delivery_first=0&is_enough_stock=1&platform_id=2&query=starlight%20card&is_exclusive=false&is_include_instant_delivery=true&country_codes[]=ID"
+    },
+    {
+      "date": "17/1/2026, 09.01.06",
+      "name": "Hasil Scan Starlight Card",
+      "lowPrice": 33500,
+      "competitors": 52,
+      "myPrice": 33500,
+      "myRank": "#3",
+      "url": "https://api-gateway.itemku.com/v2/product/search?is_include_game=1&is_include_item_type=1&is_include_item_info_group=0&is_include_item_info=1&is_include_order_record=1&is_from_web=1&exclude_sharing_account_eligible=1&use_simple_pagination=1&per_page=60&page=1&sort=cheap&is_default_product_list=0&is_auto_delivery_first=0&is_enough_stock=1&platform_id=2&query=starlight%20card&is_exclusive=false&is_include_instant_delivery=true&country_codes[]=ID"
+    },
+    {
+      "date": "17/1/2026, 00.19.19",
+      "name": "Hasil Scan Starlight Card",
+      "lowPrice": 33500,
+      "competitors": 50,
+      "myPrice": 33500,
+      "myRank": "#3",
+      "url": "https://api-gateway.itemku.com/v2/product/search?is_include_game=1&is_include_item_type=1&is_include_item_info_group=0&is_include_item_info=1&is_include_order_record=1&is_from_web=1&exclude_sharing_account_eligible=1&use_simple_pagination=1&per_page=60&page=1&sort=cheap&is_default_product_list=0&is_auto_delivery_first=0&is_enough_stock=1&platform_id=2&query=starlight%20card&is_exclusive=false&is_include_instant_delivery=true&country_codes[]=ID"
+    },
+    {
+      "date": "16/1/2026, 21.50.18",
+      "name": "Hasil Scan Starlight Card",
+      "lowPrice": 33500,
+      "competitors": 52,
+      "myPrice": 33500,
+      "myRank": "#3",
+      "url": "https://api-gateway.itemku.com/v2/product/search?is_include_game=1&is_include_item_type=1&is_include_item_info_group=0&is_include_item_info=1&is_include_order_record=1&is_from_web=1&exclude_sharing_account_eligible=1&use_simple_pagination=1&per_page=60&page=1&sort=cheap&is_default_product_list=0&is_auto_delivery_first=0&is_enough_stock=1&platform_id=2&query=starlight%20card&is_exclusive=false&is_include_instant_delivery=true&country_codes[]=ID"
+    },
+    {
+      "date": "16/1/2026, 21.43.06",
+      "name": "Hasil Scan Starlight Card",
+      "lowPrice": 33500,
+      "competitors": 52,
+      "myPrice": 33500,
+      "myRank": "#3",
+      "url": "https://api-gateway.itemku.com/v2/product/search?is_include_game=1&is_include_item_type=1&is_include_item_info_group=0&is_include_item_info=1&is_include_order_record=1&is_from_web=1&exclude_sharing_account_eligible=1&use_simple_pagination=1&per_page=60&page=1&sort=cheap&is_default_product_list=0&is_auto_delivery_first=0&is_enough_stock=1&platform_id=2&query=starlight%20card&is_exclusive=false&is_include_instant_delivery=true&country_codes[]=ID"
+    },
+    {
+      "date": "16/1/2026, 21.39.46",
+      "name": "Hasil Scan Starlight Card",
+      "lowPrice": 33500,
+      "competitors": 52,
+      "myPrice": 33500,
+      "myRank": "#3",
+      "url": "https://api-gateway.itemku.com/v2/product/search?is_include_game=1&is_include_item_type=1&is_include_item_info_group=0&is_include_item_info=1&is_include_order_record=1&is_from_web=1&exclude_sharing_account_eligible=1&use_simple_pagination=1&per_page=60&page=1&sort=cheap&is_default_product_list=0&is_auto_delivery_first=0&is_enough_stock=1&platform_id=2&query=starlight%20card&is_exclusive=false&is_include_instant_delivery=true&country_codes[]=ID"
+    },
+    {
+      "date": "16/1/2026, 21.20.44",
+      "name": "Hasil Scan Starlight Card",
+      "lowPrice": 33500,
+      "competitors": 52,
+      "myPrice": 33500,
+      "myRank": "#3",
+      "url": "https://api-gateway.itemku.com/v2/product/search?is_include_game=1&is_include_item_type=1&is_include_item_info_group=0&is_include_item_info=1&is_include_order_record=1&is_from_web=1&exclude_sharing_account_eligible=1&use_simple_pagination=1&per_page=60&page=1&sort=cheap&is_default_product_list=0&is_auto_delivery_first=0&is_enough_stock=1&platform_id=2&query=starlight%20card&is_exclusive=false&is_include_instant_delivery=true&country_codes[]=ID"
+    },
+    {
+      "date": "16/1/2026, 21.20.30",
+      "name": "Hasil Scan Starlight Card",
+      "lowPrice": 33500,
+      "competitors": 52,
+      "myPrice": 33500,
+      "myRank": "#3",
+      "url": "https://api-gateway.itemku.com/v2/product/search?is_include_game=1&is_include_item_type=1&is_include_item_info_group=0&is_include_item_info=1&is_include_order_record=1&is_from_web=1&exclude_sharing_account_eligible=1&use_simple_pagination=1&per_page=60&page=1&sort=cheap&is_default_product_list=0&is_auto_delivery_first=0&is_enough_stock=1&platform_id=2&query=starlight%20card&is_exclusive=false&is_include_instant_delivery=true&country_codes[]=ID"
+    },
+    {
+      "date": "16/1/2026, 21.18.59",
+      "name": "Hasil Scan Starlight Card",
+      "lowPrice": 33500,
+      "competitors": 52,
+      "myPrice": 33500,
+      "myRank": "#3",
+      "url": "https://api-gateway.itemku.com/v2/product/search?is_include_game=1&is_include_item_type=1&is_include_item_info_group=0&is_include_item_info=1&is_include_order_record=1&is_from_web=1&exclude_sharing_account_eligible=1&use_simple_pagination=1&per_page=60&page=1&sort=cheap&is_default_product_list=0&is_auto_delivery_first=0&is_enough_stock=1&platform_id=2&query=starlight%20card&is_exclusive=false&is_include_instant_delivery=true&country_codes[]=ID"
+    },
+    {
+      "date": "16/1/2026, 21.15.58",
+      "name": "Hasil Scan Starlight Card",
+      "lowPrice": 33500,
+      "competitors": 52,
+      "myPrice": 33500,
+      "myRank": "#3",
+      "url": "https://api-gateway.itemku.com/v2/product/search?is_include_game=1&is_include_item_type=1&is_include_item_info_group=0&is_include_item_info=1&is_include_order_record=1&is_from_web=1&exclude_sharing_account_eligible=1&use_simple_pagination=1&per_page=60&page=1&sort=cheap&is_default_product_list=0&is_auto_delivery_first=0&is_enough_stock=1&platform_id=2&query=starlight%20card&is_exclusive=false&is_include_instant_delivery=true&country_codes[]=ID"
+    },
+    {
+      "date": "16/1/2026, 21.09.20",
+      "name": "Hasil Scan Starlight Card",
+      "lowPrice": 33500,
+      "competitors": 53,
+      "myPrice": 33500,
+      "myRank": "#3",
+      "url": "https://api-gateway.itemku.com/v2/product/search?is_include_game=1&is_include_item_type=1&is_include_item_info_group=0&is_include_item_info=1&is_include_order_record=1&is_from_web=1&exclude_sharing_account_eligible=1&use_simple_pagination=1&per_page=60&page=1&sort=cheap&is_default_product_list=0&is_auto_delivery_first=0&is_enough_stock=1&platform_id=2&query=starlight%20card&is_exclusive=false&is_include_instant_delivery=true&country_codes[]=ID"
+    },
+    {
+      "date": "16/1/2026, 21.05.17",
+      "name": "Starlight Card",
+      "lowPrice": 230,
+      "competitors": 60,
+      "myPrice": 33500,
+      "myRank": "#9",
+      "url": "https://api-gateway.itemku.com/v2/product/search?is_include_game=1&is_include_item_type=1&is_include_item_info_group=0&is_include_item_info=1&is_include_order_record=1&is_from_web=1&exclude_sharing_account_eligible=1&use_simple_pagination=1&per_page=60&page=1&sort=cheap&is_default_product_list=0&is_auto_delivery_first=0&is_enough_stock=1&platform_id=2&query=starlight%20card&is_exclusive=false&is_include_instant_delivery=true&country_codes[]=ID"
+    },
+    {
+      "date": "16/1/2026, 21.01.08",
+      "name": "Starlight Card",
+      "lowPrice": 230,
+      "competitors": 60,
+      "myPrice": 33500,
+      "myRank": "#9",
+      "url": "https://api-gateway.itemku.com/v2/product/search?is_include_game=1&is_include_item_type=1&is_include_item_info_group=0&is_include_item_info=1&is_include_order_record=1&is_from_web=1&exclude_sharing_account_eligible=1&use_simple_pagination=1&per_page=60&page=1&sort=cheap&is_default_product_list=0&is_auto_delivery_first=0&is_enough_stock=1&platform_id=2&query=starlight%20card&is_exclusive=false&is_include_instant_delivery=true&country_codes[]=ID"
+    },
+    {
+      "date": "16/1/2026, 20.46.26",
+      "name": "Starlight Card",
+      "lowPrice": 33500,
+      "competitors": 10,
+      "myPrice": 33500,
+      "myRank": "#1",
+      "url": "https://www.itemku.com/g/mobile-legends/gift-item-7-hari/starlight-card?page=1&group=2147&from=searchhomepage&search_type=itemInfo&searchquery=starlight%20ca&search_keyword=Starlight%20Card"
+    },
+    {
+      "date": "16/1/2026, 20.39.08",
+      "name": "Starlight Card",
+      "lowPrice": 33500,
+      "competitors": 10,
+      "myPrice": 33500,
+      "myRank": "#1",
+      "url": "https://www.itemku.com/g/mobile-legends/gift-item-7-hari/starlight-card"
+    },
+    {
+      "date": "16/1/2026, 20.29.02",
+      "name": "Starlight Card",
+      "lowPrice": 33500,
+      "competitors": 10,
+      "myPrice": 33500,
+      "myRank": "#10",
+      "url": "https://www.itemku.com/g/mobile-legends/gift-item-7-hari/starlight-card"
+    },
+    {
+      "date": "16/1/2026, 18.00.37",
+      "name": "Jual Beli Gift Item (7 Hari) Starlight Card MLBB Termurah | itemku",
+      "lowPrice": 34000,
+      "highPrice": 99999,
+      "competitors": 10,
+      "url": "https://www.itemku.com/g/mobile-legends/gift-item-7-hari/starlight-card"
+    },
+    {
+      "date": "16/1/2026, 18.00.26",
+      "name": "Jual Beli Gift Item (7 Hari) Starlight Card MLBB Termurah | itemku",
+      "lowPrice": 34000,
+      "highPrice": 99999,
+      "competitors": 10,
+      "url": "https://www.itemku.com/g/mobile-legends/gift-item-7-hari/starlight-card"
+    },
+    {
+      "date": "16/1/2026, 18.00.20",
+      "name": "Jual Beli Gift Item (7 Hari) Starlight Card MLBB Termurah | itemku",
+      "lowPrice": 34000,
+      "highPrice": 99999,
+      "competitors": 10,
+      "url": "https://www.itemku.com/g/mobile-legends/gift-item-7-hari/starlight-card"
+    },
+    {
+      "date": "16/1/2026, 18.00.19",
+      "name": "Jual Beli Gift Item (7 Hari) Starlight Card MLBB Termurah | itemku",
+      "lowPrice": 34000,
+      "highPrice": 99999,
+      "competitors": 10,
+      "url": "https://www.itemku.com/g/mobile-legends/gift-item-7-hari/starlight-card"
+    },
+    {
+      "date": "16/1/2026, 18.00.14",
+      "name": "Jual Beli Gift Item (7 Hari) Starlight Card MLBB Termurah | itemku",
+      "lowPrice": 34000,
+      "highPrice": 99999,
+      "competitors": 10,
+      "url": "https://www.itemku.com/g/mobile-legends/gift-item-7-hari/starlight-card"
+    },
+    {
+      "date": "16/1/2026, 18.00.02",
+      "name": "Jual Beli Gift Item (7 Hari) Starlight Card MLBB Termurah | itemku",
+      "lowPrice": 34000,
+      "highPrice": 99999,
+      "competitors": 10,
+      "url": "https://www.itemku.com/g/mobile-legends/gift-item-7-hari/starlight-card"
+    },
+    {
+      "date": "16/1/2026, 17.58.49",
+      "name": "Jual Beli Gift Item (7 Hari) Starlight Card MLBB Termurah | itemku",
+      "lowPrice": 33500,
+      "highPrice": 99999,
+      "competitors": 10,
+      "url": "https://www.itemku.com/g/mobile-legends/gift-item-7-hari/starlight-card"
+    },
+    {
+      "date": "16/1/2026, 17.58.45",
+      "name": "Jual Beli Gift Item (7 Hari) Starlight Card MLBB Termurah | itemku",
+      "lowPrice": 33500,
+      "highPrice": 99999,
+      "competitors": 10,
+      "url": "https://www.itemku.com/g/mobile-legends/gift-item-7-hari/starlight-card"
+    },
+    {
+      "date": "16/1/2026, 17.56.38",
+      "name": "Jual Beli Gift Item (7 Hari) Starlight Card MLBB Termurah | itemku",
+      "lowPrice": 33500,
+      "highPrice": 99999,
+      "competitors": 10,
+      "url": "https://www.itemku.com/g/mobile-legends/gift-item-7-hari/starlight-card"
+    },
+    {
+      "date": "16/1/2026, 17.45.42",
+      "name": "Jual Beli Gift Item (7 Hari) Starlight Card MLBB Termurah | itemku",
+      "lowPrice": 33500,
+      "highPrice": 99999,
+      "competitors": 10,
+      "url": "https://www.itemku.com/g/mobile-legends/gift-item-7-hari/starlight-card"
+    },
+    {
+      "date": "16/1/2026, 10.52.08",
+      "name": "Jual Beli Gift Item (7 Hari) Starlight Card MLBB Termurah | itemku",
+      "lowPrice": 33500,
+      "highPrice": 99999,
+      "competitors": 9,
+      "url": "https://www.itemku.com/g/mobile-legends/gift-item-7-hari/starlight-card"
+    },
+    {
+      "date": "16/1/2026, 10.42.55",
+      "name": "Jual Beli Gift Item (7 Hari) Starlight Card MLBB Termurah | itemku",
+      "lowPrice": 33500,
+      "highPrice": 0,
+      "competitors": 0,
+      "topCompetitor": "Tidak Terdeteksi (Mode Simple)",
+      "url": "https://www.itemku.com/g/mobile-legends/gift-item-7-hari/starlight-card"
+    },
+    {
+      "date": "16/1/2026, 10.42.50",
+      "name": "Jual Beli Gift Item (7 Hari) Starlight Card MLBB Termurah | itemku",
+      "lowPrice": 33500,
+      "highPrice": 0,
+      "competitors": 0,
+      "topCompetitor": "Tidak Terdeteksi (Mode Simple)",
+      "url": "https://www.itemku.com/g/mobile-legends/gift-item-7-hari/starlight-card"
+    },
+    {
+      "date": "16/1/2026, 10.42.45",
+      "name": "Jual Beli Gift Item (7 Hari) Starlight Card MLBB Termurah | itemku",
+      "lowPrice": 33500,
+      "highPrice": 0,
+      "competitors": 0,
+      "topCompetitor": "Tidak Terdeteksi (Mode Simple)",
+      "url": "https://www.itemku.com/g/mobile-legends/gift-item-7-hari/starlight-card"
+    },
+    {
+      "date": "16/1/2026, 10.42.41",
+      "name": "Jual Beli Gift Item (7 Hari) Starlight Card MLBB Termurah | itemku",
+      "lowPrice": 33500,
+      "highPrice": 0,
+      "competitors": 0,
+      "topCompetitor": "Tidak Terdeteksi (Mode Simple)",
+      "url": "https://www.itemku.com/g/mobile-legends/gift-item-7-hari/starlight-card"
+    },
+    {
+      "date": "16/1/2026, 10.42.36",
+      "name": "Jual Beli Gift Item (7 Hari) Starlight Card MLBB Termurah | itemku",
+      "lowPrice": 33500,
+      "highPrice": 0,
+      "competitors": 0,
+      "topCompetitor": "Tidak Terdeteksi (Mode Simple)",
+      "url": "https://www.itemku.com/g/mobile-legends/gift-item-7-hari/starlight-card"
+    },
+    {
+      "date": "16/1/2026, 10.42.31",
+      "name": "Jual Beli Gift Item (7 Hari) Starlight Card MLBB Termurah | itemku",
+      "lowPrice": 33500,
+      "highPrice": 0,
+      "competitors": 0,
+      "topCompetitor": "Tidak Terdeteksi (Mode Simple)",
+      "url": "https://www.itemku.com/g/mobile-legends/gift-item-7-hari/starlight-card"
+    },
+    {
+      "date": "16/1/2026, 10.42.26",
+      "name": "Jual Beli Gift Item (7 Hari) Starlight Card MLBB Termurah | itemku",
+      "lowPrice": 33500,
+      "highPrice": 0,
+      "competitors": 0,
+      "topCompetitor": "Tidak Terdeteksi (Mode Simple)",
+      "url": "https://www.itemku.com/g/mobile-legends/gift-item-7-hari/starlight-card"
+    },
+    {
+      "date": "16/1/2026, 10.28.32",
+      "name": "Jual Beli Gift Item (7 Hari) Starlight Card MLBB Termurah | itemku",
+      "lowPrice": 33500,
+      "highPrice": 99999,
+      "competitors": 9,
+      "url": "https://www.itemku.com/g/mobile-legends/gift-item-7-hari/starlight-card"
+    },
+    {
+      "date": "16/1/2026, 10.09.11",
+      "name": "Jual Beli Gift Item (7 Hari) Starlight Card MLBB Termurah | itemku",
+      "lowPrice": 34000,
+      "highPrice": 99999,
+      "competitors": 9,
+      "url": "https://www.itemku.com/g/mobile-legends/gift-item-7-hari/starlight-card"
+    },
+    {
+      "date": "16/1/2026, 10.09.03",
+      "name": "Jual Beli Gift Item (7 Hari) Starlight Card MLBB Termurah | itemku",
+      "lowPrice": 34000,
+      "highPrice": 99999,
+      "competitors": 9,
+      "url": "https://www.itemku.com/g/mobile-legends/gift-item-7-hari/starlight-card"
+    },
+    {
+      "date": "16/1/2026, 10.08.44",
+      "name": "Jual Beli Gift Item (7 Hari) Starlight Card MLBB Termurah | itemku",
+      "lowPrice": 34000,
+      "highPrice": 99999,
+      "competitors": 9,
+      "url": "https://www.itemku.com/g/mobile-legends/gift-item-7-hari/starlight-card"
+    },
+    {
+      "date": "16/1/2026, 10.08.40",
+      "name": "Jual Beli Gift Item (7 Hari) Starlight Card MLBB Termurah | itemku",
+      "lowPrice": 34000,
+      "highPrice": 99999,
+      "competitors": 9,
+      "url": "https://www.itemku.com/g/mobile-legends/gift-item-7-hari/starlight-card"
+    }
+  ]
+}

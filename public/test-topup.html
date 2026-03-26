@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Topup XHR</title>
+    <style>
+        body { font-family: Arial; max-width: 800px; margin: 50px auto; background: #f5f5f5; padding: 20px; }
+        .box { background: white; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        input, button { padding: 10px; font-size: 14px; }
+        button { background: #4f46e5; color: white; border: none; border-radius: 6px; cursor: pointer; }
+        button:hover { background: #4338ca; }
+        #output { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 6px; padding: 15px; font-family: monospace; font-size: 12px; white-space: pre-wrap; max-height: 400px; overflow-y: auto; }
+        .error { color: #dc2626; }
+        .success { color: #059669; }
+        .info { color: #2563eb; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>🧪 Test Topup XHR</h1>
+        <p>Minimal test untuk verify backend + XHR bekerja dengan benar.</p>
+    </div>
+
+    <div class="box">
+        <h3>Test Payload</h3>
+        <label>SKU:</label><br>
+        <input type="text" id="testSku" value="MICARD100" style="width: 100%; margin-bottom: 10px;"><br>
+        
+        <label>Customer No (min 8 digit):</label><br>
+        <input type="text" id="testCustomerNo" value="123456789" style="width: 100%; margin-bottom: 10px;"><br>
+        
+        <label>Ref ID:</label><br>
+        <input type="text" id="testRefId" value="REF_TEST_" style="width: 100%; margin-bottom: 10px;"><br>
+        
+        <button onclick="testTopup()">📤 KIRIM TEST TOPUP</button>
+        <button onclick="clearOutput()" style="background: #6b7280; margin-left: 10px;">Clear</button>
+    </div>
+
+    <div class="box">
+        <h3>Debug Output:</h3>
+        <div id="output"></div>
+    </div>
+
+    <script>
+        function log(msg, type = 'info') {
+            const out = document.getElementById('output');
+            const time = new Date().toLocaleTimeString();
+            const cls = type === 'error' ? 'error' : (type === 'success' ? 'success' : 'info');
+            const line = `<span class="${cls}">[${time}] ${msg}</span>\n`;
+            out.innerHTML += line;
+            out.scrollTop = out.scrollHeight;
+        }
+
+        function clearOutput() {
+            document.getElementById('output').innerHTML = '';
+        }
+
+        function testTopup() {
+            clearOutput();
+            const sku = document.getElementById('testSku').value;
+            const customerNo = document.getElementById('testCustomerNo').value;
+            const refId = document.getElementById('testRefId').value + Date.now();
+
+            log('=== STARTING TEST ===', 'info');
+            log('SKU: ' + sku);
+            log('Customer No: ' + customerNo);
+            log('Ref ID: ' + refId);
+
+            // Validate
+            if (!sku || !customerNo || !refId) {
+                log('ERROR: Missing required fields!', 'error');
+                return;
+            }
+
+            if (customerNo.replace(/\D/g, '').length < 8) {
+                log('ERROR: Customer No must be at least 8 digits!', 'error');
+                return;
+            }
+
+            const payload = {
+                items: [
+                    {
+                        sku: sku,
+                        customer_no: customerNo,
+                        ref_id: refId,
+                        item_name: 'Test Item',
+                        target_data: customerNo,
+                        buyer_name: 'Test',
+                        qty: 1,
+                        packs: 1
+                    }
+                ]
+            };
+
+            log('📦 Payload: ' + JSON.stringify(payload, null, 2));
+
+            const xhr = new XMLHttpRequest();
+            xhr.open('POST', '/process-order-digi');
+            xhr.setRequestHeader('Content-Type', 'application/json');
+
+            log('📤 Sending XHR POST to /process-order-digi...', 'info');
+
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === 1) {
+                    log('📤 Request opened');
+                }
+                if (xhr.readyState === 2) {
+                    log('📤 Headers received. Status: ' + xhr.status);
+                }
+                if (xhr.readyState === 3) {
+                    log('📥 Response loading...');
+                }
+                if (xhr.readyState === 4) {
+                    log('✅ XHR Complete', 'success');
+                    log('HTTP Status: ' + xhr.status);
+                    log('Response Headers: ' + xhr.getAllResponseHeaders().substring(0, 200));
+                    
+                    if (xhr.status === 200) {
+                        try {
+                            const resp = JSON.parse(xhr.responseText);
+                            log('✅ JSON Parsed Successfully', 'success');
+                            log('Response: ' + JSON.stringify(resp, null, 2), 'success');
+                            
+                            if (resp.success || resp.processed) {
+                                log('✅✅✅ TOPUP SUCCESS! Items processed: ' + (resp.processed || 1), 'success');
+                            } else {
+                                log('❌ Response says not successful', 'error');
+                            }
+                        } catch (e) {
+                            log('❌ JSON Parse Error: ' + e.message, 'error');
+                            log('Raw Response: ' + xhr.responseText);
+                        }
+                    } else {
+                        log('❌ HTTP Error ' + xhr.status, 'error');
+                        log('Response: ' + xhr.responseText);
+                    }
+                }
+            };
+
+            xhr.onerror = function() {
+                log('🔴 XHR Network Error!', 'error');
+            };
+
+            xhr.ontimeout = function() {
+                log('⏱️ XHR Timeout!', 'error');
+            };
+
+            try {
+                const jsonString = JSON.stringify(payload);
+                log('Sending: ' + jsonString.substring(0, 100) + '...');
+                xhr.send(jsonString);
+                log('✅ XHR.send() called successfully');
+            } catch (e) {
+                log('❌ Error sending XHR: ' + e.message, 'error');
+            }
+        }
+
+        // Auto-run if hash is #test
+        if (window.location.hash === '#test') {
+            setTimeout(() => testTopup(), 500);
+        }
+    </script>
+</body>
+</html>

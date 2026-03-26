@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Digiflazz Topup — Stacky</title>
+    <link rel="stylesheet" href="/css/store.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        /* === ANIMATIONS === */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        @keyframes slideDown {
+            from { opacity: 0; max-height: 0; }
+            to { opacity: 1; max-height: 500px; }
+        }
+        @keyframes successPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        /* === BASE STYLES === */
+        body { background: #f3f4f6; font-family: sans-serif; padding-bottom: 120px; }
+        .rs-wrap { max-width: 800px; margin: 0 auto; padding: 0 15px; }
+        .rs-section { 
+            background: white; border-radius: 16px; padding: 22px; margin-bottom: 20px; 
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            animation: fadeInUp 0.5s ease-out;
+        }
+        .rs-section-title { font-size: 12px; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 16px; }
+        .top-header {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white; padding: 22px 20px; border-radius: 0 0 24px 24px;
+            box-shadow: 0 6px 20px rgba(79, 70, 229, 0.25); text-align: center; margin-bottom: 28px;
+            animation: fadeInDown 0.6s ease-out;
+        }
+        .saldo-box {
+            background: rgba(255,255,255,0.22); backdrop-filter: blur(8px);
+            padding: 10px 20px; border-radius: 12px; display: inline-block; margin-top: 8px;
+            border: 1px solid rgba(255,255,255,0.3);
+            animation: scaleIn 0.5s ease-out 0.2s both;
+        }
+        .form-group { margin-bottom: 14px; }
+        .form-group label { font-size: 12px; font-weight: 600; color: #374151; display: block; margin-bottom: 6px; }
+        .form-control-rs { 
+            width: 100%; padding: 12px; border: 1px solid #e5e7eb; border-radius: 10px; 
+            font-size: 14px; box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+        .form-control-rs:focus { 
+            outline: none; border-color: #4f46e5; 
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+        .helper-text { font-size: 11px; color: #6b7280; margin-top: 4px; }
+        .grid-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .item-card {
+            background: white; border-radius: 14px; padding: 14px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+            display: flex; flex-direction: column; justify-content: space-between;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 2px solid transparent;
+        }
+        .item-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+        .item-card:active { transform: scale(0.98); }
+        .item-card.ready { border-color: #d1fae5; background: #f0fdf4; }
+        .item-card.gangguan { border-color: #fee2e2; opacity: 0.75; }
+        .sku-badge { font-size: 10px; background: #f3f4f6; padding: 3px 6px; border-radius: 4px; color: #6b7280; width: fit-content; margin-bottom: 6px; }
+        .item-name { font-size: 13px; font-weight: 700; color: #111; margin-bottom: 8px; line-height: 1.3; }
+        .price-tag { font-size: 15px; font-weight: 800; color: #4f46e5; display: block; margin-bottom: 8px; }
+        
+        /* === BUTTON ANIMATIONS === */
+        .btn-action { 
+            width: 100%; padding: 10px; border-radius: 10px; border: none; 
+            font-weight: 700; font-size: 12px; cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-action:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.2);
+            transition: left 0.5s ease;
+            z-index: 1;
+        }
+        .btn-action:hover:before { left: 100%; }
+        .btn-action:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+        }
+        .btn-action:active { transform: translateY(0); }
+        .btn-action:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            animation: pulse 2s infinite;
+        }
+        .btn-blue { background: #4f46e5; color: white; }
+        .btn-blue:hover { background: #4338ca; }
+        .btn-gray { background: #e5e7eb; color: #6b7280; }
+        .btn-gray:hover { background: #d1d5db; }
+        
+        /* === FORM ELEMENTS === */
+        .hutang-list { max-height: 180px; overflow-y: auto; }
+        .hutang-item { 
+            display: flex; align-items: center; gap: 12px; padding: 12px 0; 
+            border-bottom: 1px solid #f3f4f6;
+            animation: slideInLeft 0.4s ease-out;
+        }
+        .hutang-item:last-child { border-bottom: none; }
+        .hutang-item input[type="checkbox"] { 
+            width: 18px; height: 18px; accent-color: #4f46e5;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .hutang-item input[type="checkbox"]:checked {
+            animation: successPulse 0.3s ease-out;
+        }
+        .hutang-item label { flex: 1; font-size: 13px; font-weight: 600; color: #374151; cursor: pointer; margin: 0; }
+        .btn-toggle-all { 
+            font-size: 12px; font-weight: 600; color: #4f46e5; background: #eef2ff; 
+            padding: 8px 14px; border-radius: 8px; border: none; cursor: pointer; 
+            margin-top: 8px; 
+            transition: all 0.3s ease;
+        }
+        .btn-toggle-all:hover { 
+            background: #e0e7ff;
+            transform: translateY(-1px);
+        }
+        .btn-toggle-all:active { transform: translateY(0); }
+        
+        /* === INFO BOXES === */
+        .wdp-info {
+            background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%);
+            border: 1px solid rgba(79, 70, 229, 0.18);
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 10px rgba(79, 70, 229, 0.06);
+            animation: fadeInUp 0.5s ease-out 0.1s both;
+        }
+        .wdp-info-title { font-size: 13px; font-weight: 700; color: #4338ca; margin-bottom: 12px; letter-spacing: 0.2px; }
+        .wdp-info-row { 
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 6px 0; font-size: 13px;
+            animation: slideInLeft 0.4s ease-out;
+        }
+        .wdp-info-row .label { color: #4b5563; font-weight: 500; }
+        .wdp-info-row .value { color: #1f2937; font-weight: 700; }
+        .wdp-info-divider { border-top: 1px solid rgba(79,70,229,0.15); margin-top: 6px; padding-top: 10px; }
+        .wdp-target-box {
+            background: #fff; border: 1px solid #e5e7eb; border-radius: 14px;
+            padding: 14px 18px; margin-bottom: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            animation: fadeInUp 0.5s ease-out;
+        }
+        .wdp-target-form { margin-top: 6px; }
+        .wdp-target-inputs { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 10px; }
+        .wdp-target-col { flex: 1; min-width: 0; }
+        .wdp-target-label { font-size: 11px; font-weight: 600; color: #6b7280; display: block; margin-bottom: 4px; }
+        .wdp-target-input { width: 100%; max-width: 140px; }
+        .wdp-target-btn { padding: 8px 16px; font-size: 12px; margin-top: 2px; }
+        
+        /* === MODALS === */
+        .modal { 
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(0,0,0,0.5); z-index: 999; backdrop-filter: blur(4px);
+            animation: fadeIn 0.3s ease-out;
+        }
+        .modal.show { 
+            display: flex; align-items: center; justify-content: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+        .modal-content { 
+            background: white; width: 90%; max-width: 360px; padding: 22px; 
+            border-radius: 16px; box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            animation: scaleIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .modal.show .modal-content {
+            animation: scaleIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .modal-detail-row { font-size: 13px; margin-bottom: 8px; animation: slideInLeft 0.3s ease-out; }
+        .modal-detail-row strong { color: #6b7280; display: inline-block; min-width: 100px; }
+        input.form-control-rs { margin-bottom: 0; }
+        .modal-content .modal-detail-row.saldo-row { font-weight: 700; color: #1f2937; }
+        
+        /* === BOTTOM SHEET === */
+        .bottom-sheet { 
+            position: fixed; left: 0; right: 0; bottom: 0; background: white; 
+            border-radius: 20px 20px 0 0; padding: 20px; max-height: 90vh; 
+            transform: translateY(100%); transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 1000; box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+        }
+        .bottom-sheet.active { 
+            transform: translateY(0);
+            animation: slideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+        .modal-overlay { 
+            position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 999; 
+            opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+        }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        .sheet-handle { width: 40px; height: 4px; background: #d1d5db; border-radius: 2px; margin: 0 auto 16px; }
+        
+        /* === ENHANCED MODAL ANIMATIONS === */
+        .modal-content h3 { 
+            animation: slideInLeft 0.4s ease-out;
+            color: #1f2937;
+            margin-bottom: 16px !important;
+        }
+        .modal-content .helper-text {
+            animation: slideInLeft 0.5s ease-out 0.1s both;
+        }
+        .modal-content input {
+            animation: slideInLeft 0.5s ease-out 0.2s both;
+        }
+        .modal-content .btn-action {
+            animation: slideInLeft 0.5s ease-out 0.3s both;
+        }
+        
+        /* === BUTTON LOADING STATE === */
+        .btn-action.loading {
+            position: relative;
+            color: transparent;
+        }
+        .btn-action.loading:after {
+            content: '';
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            top: 50%;
+            left: 50%;
+            margin-left: -7px;
+            margin-top: -7px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+        }
+        
+        /* === SUCCESS STATE === */
+        .modal-content.success {
+            animation: successPulse 0.6s ease-out;
+        }
+        
+        /* === SMOOTH TRANSITIONS FOR FORM GROUPS === */
+        .form-group {
+            animation: slideInLeft 0.4s ease-out;
+        }
+        
+        @for $i from 1 to 10 {
+            .form-group:nth-child(#{$i}) {
+                animation: slideInLeft 0.4s ease-out;
+                animation-delay: #{$i * 0.05}s;
+            }
+        }
+        
+        /* === MODAL BUTTON GROUP STYLING === */
+        .modal-content > div[style*="display: flex"] {
+            gap: 10px !important;
+            animation: slideUp 0.4s ease-out 0.4s both;
+        }
+        
+        /* === INPUT FOCUS ANIMATIONS === */
+        #inputPassword:focus {
+            animation: none;
+        }
+        
+        /* === IMPROVED SELECT STYLING === */
+        select.form-control-rs {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%234f46e5' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            padding-right: 32px;
+            appearance: none;
+        }
+        
+        /* === PRODUCT CARD ANIMATIONS === */
+        .item-card {
+            animation: fadeInUp 0.5s ease-out;
+        }
+        
+        @keyframes staggerCards {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .item-card:nth-child(1) { animation-delay: 0.05s; }
+        .item-card:nth-child(2) { animation-delay: 0.1s; }
+        .item-card:nth-child(3) { animation-delay: 0.15s; }
+        .item-card:nth-child(4) { animation-delay: 0.2s; }
+        .item-card:nth-child(n+5) { animation-delay: 0.25s; }
+    </style>
+</head>
+<body>
+
+    <div class="top-header">
+        <h2 style="margin:0">💳 Digiflazz Topup</h2>
+        <div class="saldo-box">
+            <small>Saldo Digiflazz</small><br>
+            <strong style="font-size: 18px;">Rp <%= typeof saldo !== 'undefined' ? saldo.toLocaleString('id-ID') : 0 %></strong>
+            <br><small style="opacity: 0.9;">Update setiap ~5 menit</small>
+        </div>
+    </div>
+
+    <% if (typeof success !== 'undefined' && success) { %>
+    <div class="rs-wrap" style="margin-bottom: 16px;">
+        <div style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); border: 1px solid #10b981; border-radius: 14px; padding: 14px 18px; display: flex; align-items: center; gap: 12px;">
+            <i class="ph-fill ph-check-circle" style="font-size: 28px; color: #059669;"></i>
+            <div>
+                <strong style="color: #065f46;">Topup terkirim ke Digiflazz.</strong>
+                <p style="margin: 4px 0 0; font-size: 13px; color: #047857;"><%= typeof sent !== 'undefined' && sent ? sent + ' transaksi dikirim. ' : '' %>Cek Riwayat Topup & Inventory.</p>
+            </div>
+        </div>
+    </div>
+    <% } %>
+    <% if (typeof err !== 'undefined' && err === 'insufficient_balance') { %>
+    <div class="rs-wrap" style="margin-bottom: 16px;">
+        <div style="background: #fef3c7; border: 1px solid #d97706; border-radius: 14px; padding: 14px 18px; display: flex; align-items: center; gap: 12px;">
+            <i class="ph-fill ph-warning" style="font-size: 28px; color: #b45309;"></i>
+            <div>
+                <strong style="color: #92400e;">Saldo tidak cukup.</strong>
+                <p style="margin: 4px 0 0; font-size: 13px; color: #b45309;">Pembelian gagal telah dicatat di Riwayat Topup.</p>
+            </div>
+        </div>
+    </div>
+    <% } %>
+    <div class="rs-wrap">
+        <div class="wdp-info">
+            <div class="wdp-info-title">Info Harga WDP (Weekly Diamond Pass)</div>
+            <div class="wdp-info-row">
+                <span class="label">Termurah Brazil</span>
+                <span class="value"><%= (typeof wdp_cheapest !== 'undefined' && wdp_cheapest && wdp_cheapest.brazil != null) ? 'Rp ' + Number(wdp_cheapest.brazil).toLocaleString('id-ID') : '-' %></span>
+            </div>
+            <div class="wdp-info-row">
+                <span class="label">Termurah Turkey</span>
+                <span class="value"><%= (typeof wdp_cheapest !== 'undefined' && wdp_cheapest && wdp_cheapest.turkey != null) ? 'Rp ' + Number(wdp_cheapest.turkey).toLocaleString('id-ID') : '-' %></span>
+            </div>
+            <div class="wdp-info-row wdp-info-divider">
+                <span class="label">Harga saat ini (WDP BR)</span>
+                <span class="value"><%= (typeof wdp_current_prices !== 'undefined' && wdp_current_prices && wdp_current_prices.WDP_BR != null) ? 'Rp ' + Number(wdp_current_prices.WDP_BR).toLocaleString('id-ID') : '-' %></span>
+            </div>
+            <div class="wdp-info-row">
+                <span class="label">Harga saat ini (WDP TR)</span>
+                <span class="value"><%= (typeof wdp_current_prices !== 'undefined' && wdp_current_prices && wdp_current_prices.WDP_TR != null) ? 'Rp ' + Number(wdp_current_prices.WDP_TR).toLocaleString('id-ID') : '-' %></span>
+            </div>
+        </div>
+
+        <div class="wdp-target-box">
+            <div class="wdp-info-title">🎯 Target Notifikasi (Termux)</div>
+            <p class="helper-text" style="margin-bottom: 8px;">Harga ≤ target → notif ke perangkat.</p>
+            <form action="/api/save-wdp-targets" method="POST" id="wdpTargetForm" class="wdp-target-form">
+                <div class="wdp-target-inputs">
+                    <div class="wdp-target-col">
+                        <label class="wdp-target-label">WDP BR (Rp)</label>
+                        <input type="number" name="WDP_BR" class="form-control-rs wdp-target-input" placeholder="0 = off" min="0" value="<%= (typeof price_targets !== 'undefined' && price_targets && price_targets.WDP_BR) ? price_targets.WDP_BR : '0' %>">
+                    </div>
+                    <div class="wdp-target-col">
+                        <label class="wdp-target-label">WDP TR (Rp)</label>
+                        <input type="number" name="WDP_TR" class="form-control-rs wdp-target-input" placeholder="0 = off" min="0" value="<%= (typeof price_targets !== 'undefined' && price_targets && price_targets.WDP_TR) ? price_targets.WDP_TR : '0' %>">
+                    </div>
+                </div>
+                <button type="submit" class="btn-action btn-blue wdp-target-btn">Simpan Target</button>
+            </form>
+        </div>
+        <% 
+        var accountsHutang = (typeof accounts !== 'undefined' && accounts.length) ? accounts.filter(function(a){ return a.pending_wdp; }) : [];
+        function debtPacks(acc) {
+            if (!acc.last_req || typeof acc.last_req !== 'object') return 0;
+            var dm = acc.last_req.dm || 0, days = acc.last_req.days || 0;
+            return Math.min(Math.floor(dm / 80), Math.floor(days / 7));
+        }
+        var wdpProducts = (typeof products !== 'undefined' && products.length) ? products.filter(function(p){ var c = (p.buyer_sku_code || '').toString(); var n = (p.product_name || '').toLowerCase(); return c === 'WDP_BR' || c === 'WDP_TR' || n.indexOf('wdp') !== -1 || n.indexOf('weekly') !== -1; }) : [];
+        if (wdpProducts.length === 0 && typeof products !== 'undefined' && products.length) {
+            var br = products.find(function(p){ return (p.buyer_sku_code || '') === 'WDP_BR'; });
+            var tr = products.find(function(p){ return (p.buyer_sku_code || '') === 'WDP_TR'; });
+            if (br) wdpProducts.push(br); if (tr) wdpProducts.push(tr);
+        }
+        %>
+        <% if (accountsHutang.length > 0) { %>
+        <div class="rs-section">
+            <div class="rs-section-title">🏷️ Lunasi Hutang</div>
+            <p class="helper-text" style="margin-bottom: 10px;">Pilih produk untuk lunasan, centang akun, lalu kirim. Jumlah paket disesuaikan hutang tiap akun.</p>
+            <form action="/process-order-digi-lunasi" method="POST" id="formLunasi">
+                <input type="hidden" name="sku" id="lunasiSku" value="">
+                <input type="hidden" name="item_name" id="lunasiItemName" value="">
+                <input type="hidden" name="modal_price" id="lunasiPrice" value="">
+                <input type="hidden" name="type" value="lunasi">
+                <input type="hidden" name="ref_ids" id="lunasiRefIds" value="">
+                <div class="form-group" style="margin-bottom: 12px;">
+                    <label>Produk untuk lunasan (WDP Brazil / Turkey)</label>
+                    <select class="form-control-rs" id="lunasiProduct" required>
+                        <option value="">-- Pilih Produk --</option>
+                        <% wdpProducts.forEach(function(p){ %>
+                        <option value="<%= p.buyer_sku_code %>" data-name="<%= (p.product_name || '').replace(/"/g, '&quot;') %>" data-price="<%= p.price || 0 %>"><%= p.product_name %> — Rp <%= (p.price || 0).toLocaleString('id-ID') %></option>
+                        <% }); %>
+                        <% if (wdpProducts.length === 0 && products && products.length) { products.forEach(function(p){ %>
+                        <option value="<%= p.buyer_sku_code %>" data-name="<%= (p.product_name || '').replace(/"/g, '&quot;') %>" data-price="<%= p.price || 0 %>"><%= p.product_name %> — Rp <%= (p.price || 0).toLocaleString('id-ID') %></option>
+                        <% }); } %>
+                    </select>
+                </div>
+                <div class="hutang-list" id="hutangList">
+                    <% accountsHutang.forEach(function(acc){ var packs = debtPacks(acc); %>
+                    <div class="hutang-item" data-packs="<%= packs %>">
+                        <input type="checkbox" name="accounts[]" id="hutang_<%= (acc.nick || '').replace(/[^a-zA-Z0-9]/g, '_') %>" class="hutang-cb" value="<%= (acc.id || '').replace(/"/g, '&quot;') %>" data-nick="<%= (acc.nick || '').replace(/"/g, '&quot;') %>">
+                        <label for="hutang_<%= (acc.nick || '').replace(/[^a-zA-Z0-9]/g, '_') %>"><%= acc.nick %> <small style="color:#6b7280;">(<%= acc.id %>)</small> <span style="color:#d97706; font-weight: 700;">— <%= packs %> paket</span></label>
+                    </div>
+                    <% }); %>
+                </div>
+                <div style="display: flex; gap: 8px; margin-top: 10px;">
+                    <button type="button" class="btn-toggle-all" id="btnToggleHutang">Pilih Semua</button>
+                    <button type="submit" class="btn-action btn-blue" style="flex: 1;" id="btnSubmitLunasi">Kirim ke Digiflazz</button>
+                </div>
+            </form>
+        </div>
+        <% } %>
+
+        <div class="rs-section">
+            <div class="rs-section-title">Web Topup Internal</div>
+            <div class="helper-text" id="apiWaitText" style="margin-bottom: 16px;"></div>
+            <form action="/process-order-digi" method="POST" id="realstockForm">
+                <input type="hidden" name="sku" id="realstockSkuHidden" value="">
+                <input type="hidden" name="customer_no" id="realstockCustomerNo" value="">
+                <input type="hidden" name="ref_id" id="realstockRefId" value="">
+                <input type="hidden" name="item_name" id="realstockItemName">
+                <input type="hidden" name="modal_price" id="realstockPrice">
+                <input type="hidden" name="target_data" id="realstockTargetData">
+                <input type="hidden" name="buyer_name" id="realstockBuyerName" value="Stok Internal">
+                <input type="hidden" name="type" value="topup">
+                <div class="form-group">
+                    <label>Produk (Digiflazz)</label>
+                    <select class="form-control-rs" required id="realstockSku">
+                        <option value="">-- Pilih Produk --</option>
+                        <% if (products && products.length) { products.forEach(p => { %>
+                        <option value="<%= p.buyer_sku_code %>" data-name="<%= (p.product_name || '').replace(/"/g, '&quot;') %>" data-price="<%= p.price || 0 %>"><%= p.product_name %> — Rp <%= (p.price || 0).toLocaleString('id-ID') %></option>
+                        <% }); } %>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Isi Target dari Database (opsional)</label>
+                    <select id="realstockAccountPick" class="form-control-rs">
+                        <option value="" data-nick="" data-hutang="0">-- Pilih Akun --</option>
+                        <% if (typeof accounts !== 'undefined' && accounts.length) { accounts.forEach(acc => { %>
+                        <option value="<%= acc.id %>" data-nick="<%= (acc.nick || '').replace(/"/g, '&quot;') %>" data-hutang="<%= acc.pending_wdp ? '1' : '0' %>" data-days="<%= (acc.last_req && acc.last_req.days) ? acc.last_req.days : 0 %>"><%= acc.nick %> (<%= acc.id %>)<% if (acc.pending_wdp) { %> — Hutang<% } %></option>
+                        <% }); } %>
+                    </select>
+                    <div id="hutangInfo" class="helper-text" style="margin-top: 8px; padding: 10px; background: #fef3c7; border-radius: 8px; color: #92400e; display: none;"></div>
+                </div>
+                <div class="form-group">
+                    <label>ID Game (User ID)</label>
+                    <input type="text" id="realstockTargetId" class="form-control-rs" placeholder="Contoh: 123456782022" required>
+                </div>
+                <div class="form-group">
+                    <label>Server / Zone ID</label>
+                    <input type="text" id="realstockTargetZone" class="form-control-rs" placeholder="Contoh: 11420" required>
+                </div>
+                <div class="form-group">
+                    <label>Jumlah</label>
+                    <input type="number" name="qty" id="realstockQty" class="form-control-rs" min="1" value="1" placeholder="1">
+                    <p class="helper-text">Isi 2 = 2x request ke Digiflazz (dengan jeda otomatis).</p>
+                </div>
+                <button type="submit" class="btn-action btn-blue" style="width: 100%; padding: 16px;" id="btnSubmitRealstock">⚡ Kirim Topup</button>
+            </form>
+            <div style="margin-top: 16px;">
+                <button type="button" class="btn-action" style="width: 100%; padding: 14px; background: #eef2ff; color: #4f46e5; font-weight: 700;" id="btnBulkFill">
+                    <i class="ph-bold ph-users-three"></i> Isi Stok Banyak (Pilih Akun)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="rs-wrap" style="margin-top: 20px;">
+    <div class="rs-section-title" style="margin-bottom: 14px;">Daftar Produk</div>
+    <div class="grid-container">
+        <% if (products && products.length > 0) { %>
+            <% products.forEach(p => { %>
+                <div class="item-card <%= (p.seller_product_status && p.stock_status === 'available') ? 'ready' : 'gangguan' %>">
+                    <div>
+                        <div class="sku-badge"><%= p.buyer_sku_code %></div>
+                        <div class="item-name"><%= p.product_name %></div>
+                    </div>
+                    <div>
+                        <span class="price-tag">Rp <%= (p.price != null ? p.price : 0).toLocaleString('id-ID') %></span>
+                        
+                        <% if(p.seller_product_status && p.stock_status === 'available') { %>
+                            <button class="btn-action btn-blue" onclick="bukaModal('<%= (p.buyer_sku_code || '').replace(/'/g, "\\'") %>', '<%= (p.product_name || '').replace(/'/g, "\\'") %>', <%= p.price != null ? p.price : 0 %>)">
+                                ⚡ TEMBAK STOK
+                            </button>
+                        <% } else { %>
+                            <button class="btn-action btn-gray" disabled>GANGGUAN</button>
+                        <% } %>
+                    </div>
+                </div>
+            <% }) %>
+        <% } else { %>
+            <div style="grid-column: span 2; text-align: center; color: #888; margin-top: 50px;">
+                <p>Gagal memuat produk. <br> Cek koneksi / Config Digiflazz.</p>
+            </div>
+        <% } %>
+    </div>
+    </div>
+
+    <div class="rs-wrap" style="margin-top: 24px;">
+            <div class="rs-section">
+            <div class="rs-section-title">📋 Riwayat Topup / Isi Saldo</div>
+            <p class="helper-text" style="margin-bottom: 8px;">Database: <code>topupHistory.json</code> (analytics). Reset otomatis setiap 7 hari. Gagal (mis. saldo tidak cukup) juga dicatat.</p>
+            <div style="margin-bottom: 10px;">
+                <button type="button" class="btn-action btn-gray" id="btnTestTopupHistory" style="padding: 8px 14px; font-size: 12px;">🧪 Test simpan riwayat</button>
+            </div>
+            <% var topupHistory = typeof topup_history !== 'undefined' && Array.isArray(topup_history) ? topup_history : []; %>
+            <% if (topupHistory.length > 0) { %>
+            <div style="max-height: 240px; overflow-y: auto; border: 1px solid #e5e7eb; border-radius: 10px;">
+                <table style="width: 100%; font-size: 11px; border-collapse: collapse;">
+                    <thead style="background: #f9fafb; position: sticky; top: 0;">
+                        <tr>
+                            <th style="text-align: left; padding: 6px 8px;">Waktu</th>
+                            <th style="text-align: left; padding: 6px 8px;">Ref ID</th>
+                            <th style="text-align: left; padding: 6px 8px;">Target</th>
+                            <th style="text-align: right; padding: 6px 8px;">Nominal</th>
+                            <th style="text-align: center; padding: 6px 8px;">Status</th>
+                            <th style="text-align: left; padding: 6px 8px;">Keterangan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% topupHistory.slice(0, 50).forEach(function(h){ var st = (h.status || '').toLowerCase(); %>
+                        <tr style="border-top: 1px solid #f3f4f6;">
+                            <td style="padding: 5px 8px;"><%= h.time %></td>
+                            <td style="padding: 5px 8px; font-family: monospace;"><%= h.ref_id || h.order_id %></td>
+                            <td style="padding: 5px 8px;"><%= h.target_data %> / <%= h.buyer_name %></td>
+                            <td style="padding: 5px 8px; text-align: right;">Rp <%= Number(h.amount || 0).toLocaleString('id-ID') %></td>
+                            <td style="padding: 5px 8px; text-align: center;"><span class="badge <%= st === 'success' ? 'bg-green' : (st === 'failed' ? 'bg-red' : 'bg-gray') %>"><%= st === 'success' ? 'Sukses' : (st === 'failed' ? 'Gagal' : 'Pending') %></span></td>
+                            <td style="padding: 5px 8px; font-size: 10px; color: var(--text-sec);"><%= h.note || '-' %></td>
+                        </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+            <% } else { %>
+            <p style="color: var(--text-sec); font-size: 13px;">Belum ada riwayat.</p>
+            <% } %>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            var form = document.getElementById('realstockForm');
+            if (!form) return;
+            var sel = document.getElementById('realstockSku');
+            var skuHidden = document.getElementById('realstockSkuHidden');
+            var targetId = document.getElementById('realstockTargetId');
+            var targetZone = document.getElementById('realstockTargetZone');
+            var targetData = document.getElementById('realstockTargetData');
+            var accountPick = document.getElementById('realstockAccountPick');
+
+            function syncHidden() {
+                var o = sel && sel.options[sel.selectedIndex];
+                if (o && o.value) {
+                    if (skuHidden) skuHidden.value = o.value;
+                    document.getElementById('realstockItemName').value = o.getAttribute('data-name') || o.textContent || '';
+                    document.getElementById('realstockPrice').value = o.getAttribute('data-price') || 0;
+                }
+            }
+            function syncTargetData() {
+                var idVal = (targetId.value || '').trim();
+                var zoneVal = (targetZone.value || '').trim();
+                if (idVal && zoneVal) {
+                    targetData.value = idVal + ' (' + zoneVal + ')';
+                    document.getElementById('realstockCustomerNo').value = idVal + zoneVal;
+                } else {
+                    targetData.value = idVal;
+                    document.getElementById('realstockCustomerNo').value = idVal;
+                }
+            }
+            function parseAccountId(val) {
+                var m = (val || '').match(/^(\d+)\((\d+)\)$/);
+                return m ? { id: m[1], zone: m[2] } : { id: val, zone: '' };
+            }
+
+            if (sel) { sel.addEventListener('change', syncHidden); syncHidden(); }
+            if (targetId) targetId.addEventListener('input', syncTargetData);
+            if (targetZone) targetZone.addEventListener('input', syncTargetData);
+            var buyerNameEl = document.getElementById('realstockBuyerName');
+            var hutangInfoEl = document.getElementById('hutangInfo');
+            if (accountPick) {
+                accountPick.addEventListener('change', function() {
+                    var opt = this.options[this.selectedIndex];
+                    if (!this.value) {
+                        if (targetId) targetId.value = '';
+                        if (targetZone) targetZone.value = '';
+                        if (buyerNameEl) buyerNameEl.value = 'Stok Internal';
+                        if (hutangInfoEl) { hutangInfoEl.style.display = 'none'; hutangInfoEl.textContent = ''; }
+                        syncTargetData();
+                        return;
+                    }
+                    var parsed = parseAccountId(this.value);
+                    if (targetId) targetId.value = parsed.id || '';
+                    if (targetZone) targetZone.value = parsed.zone || '';
+                    syncTargetData();
+                    var nick = opt && opt.getAttribute('data-nick');
+                    if (buyerNameEl) buyerNameEl.value = nick || 'Stok Internal';
+                    var hasHutang = opt && opt.getAttribute('data-hutang') === '1';
+                    var days = opt && parseInt(opt.getAttribute('data-days'), 10) || 0;
+                    if (hutangInfoEl) {
+                        if (hasHutang) {
+                            hutangInfoEl.innerHTML = 'Akun ini punya hutang WDP. Topup akan <strong>melunasi hutang dulu</strong>, sisa baru masuk stok real.<br><small>Contoh: hutang 2 paket isi 1 = sisa hutang 1; hutang 1 isi 2 = 1 lunas + 1 masuk stok.</small>';
+                            hutangInfoEl.style.display = 'block';
+                        } else {
+                            hutangInfoEl.style.display = 'none';
+                            hutangInfoEl.textContent = '';
+                        }
+                    }
+                });
+            }
+
+            var waitMs = <%= (typeof cache_info !== 'undefined' && cache_info && cache_info.wait_ms) ? cache_info.wait_ms : 0 %>;
+            var waitEl = document.getElementById('apiWaitText');
+            if (waitEl && waitMs > 0) {
+                function tick() {
+                    var m = Math.floor(waitMs / 60000);
+                    var s = Math.floor((waitMs % 60000) / 1000);
+                    waitEl.textContent = 'Update Digiflazz berikutnya dalam ' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+                    waitMs = Math.max(0, waitMs - 1000);
+                    if (waitMs > 0) setTimeout(tick, 1000);
+                }
+                tick();
+            } else if (waitEl) {
+                waitEl.textContent = 'Data Digiflazz siap digunakan.';
+            }
+        })();
+    </script>
+
+
+    <!-- Modal Konfirmasi Detail (langkah 1 keamanan ganda) -->
+    <div id="modalConfirmDetail" class="modal">
+        <div class="modal-content">
+            <h3 style="margin:0 0 14px;">Konfirmasi Topup</h3>
+            <div id="detailSummary"></div>
+            <div style="display: flex; gap: 10px; margin-top: 18px;">
+                <button type="button" class="btn-action btn-gray" style="flex:1" onclick="tutupModalDetail()">Batal</button>
+                <button type="button" class="btn-action btn-blue" style="flex:1" id="btnLanjutDetail">Lanjut</button>
+            </div>
+        </div>
+    </div>
+    <!-- Modal Password (langkah 2 keamanan ganda) -->
+    <div id="modalPassword" class="modal">
+        <div class="modal-content">
+            <h3 style="margin:0 0 14px;">Verifikasi</h3>
+            <p class="helper-text" style="margin-bottom: 10px;">Masukkan password untuk melanjutkan topup.</p>
+            <input type="password" id="inputPassword" class="form-control-rs" placeholder="Password" autocomplete="off" style="margin-bottom: 14px;">
+            <div id="passwordError" style="color: #dc2626; font-size: 12px; margin-bottom: 8px; display: none;">Password salah.</div>
+            <div style="display: flex; gap: 10px;">
+                <button type="button" class="btn-action btn-gray" style="flex:1" onclick="tutupModalPassword()">Batal</button>
+                <button type="button" class="btn-action btn-blue" style="flex:1" id="btnSubmitPassword">Kirim</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalOrder" class="modal">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <h3 style="margin-top:0">🎯 Isi Stok Ke...</h3>
+            <p id="namaProduk" style="font-size: 13px; color: #4f46e5; font-weight: bold;"></p>
+            
+            <form action="/process-order-digi" method="POST" id="modalRealstockForm">
+                <input type="hidden" name="sku" id="inputSku">
+                <input type="hidden" name="customer_no" id="inputCustomerNo">
+                <input type="hidden" name="ref_id" id="inputRefId">
+                <input type="hidden" name="item_name" id="inputName">
+                <input type="hidden" name="modal_price" id="inputPrice">
+                <input type="hidden" name="target_data" id="inputTargetData">
+                <input type="hidden" name="buyer_name" id="inputBuyerName" value="Stok Internal">
+                <input type="hidden" name="qty" id="inputQty" value="1">
+                <div class="form-group">
+                    <label style="font-size: 12px; font-weight: bold;">Target ID (User ID)</label>
+                    <input type="number" id="inputTargetId" class="form-control-rs" placeholder="Contoh: 123456782022" required>
+                </div>
+                <div class="form-group">
+                    <label style="font-size: 12px; font-weight: bold;">Server / Zone ID</label>
+                    <input type="number" id="inputTargetZone" class="form-control-rs" placeholder="Contoh: 11420" required>
+                </div>
+                <div class="form-group">
+                    <label style="font-size: 12px; font-weight: bold;">Jumlah</label>
+                    <input type="number" id="inputQtyVisible" class="form-control-rs" min="1" value="1" placeholder="1">
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button type="button" onclick="document.getElementById('modalOrder').classList.remove('show')" class="btn-action btn-gray">Batal</button>
+                    <button type="submit" class="btn-action btn-blue" id="btnSubmitModal">🔥 GAS KIRIM</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bottom Sheet: Isi Stok Banyak (pilih akun) -->
+    <div class="modal-overlay" id="overlayBulk" onclick="tutupBulkSheet()"></div>
+    <div class="bottom-sheet" id="sheetBulk" style="max-height: 85vh; overflow: hidden; display: flex; flex-direction: column;">
+        <div class="sheet-handle"></div>
+        <h3 style="margin: 0 0 8px; font-size: 18px;">Isi Stok Banyak</h3>
+        <p class="helper-text" style="margin-bottom: 12px;">Pilih produk dan centang akun yang akan diisi. Setelah topup, prioritas bayar hutang WDP dulu.</p>
+        <form action="/process-order-digi-bulk" method="POST" id="bulkForm">
+            <input type="hidden" name="sku" id="bulkSku">
+            <input type="hidden" name="item_name" id="bulkItemName">
+            <input type="hidden" name="modal_price" id="bulkPrice">
+            <input type="hidden" name="buyer_name" value="Stok Internal">
+            <input type="hidden" name="type" value="bulk">
+            <input type="hidden" name="ref_ids" id="bulkRefIds" value="">
+            <div class="form-group">
+                <label>Produk (Digiflazz)</label>
+                <select class="form-control-rs" id="bulkProductSelect" required>
+                    <option value="">-- Pilih Produk --</option>
+                    <% if (products && products.length) { products.forEach(p => { %>
+                    <option value="<%= p.buyer_sku_code %>" data-name="<%= (p.product_name || '').replace(/"/g, '&quot;') %>" data-price="<%= p.price || 0 %>"><%= p.product_name %> — Rp <%= (p.price || 0).toLocaleString('id-ID') %></option>
+                    <% }); } %>
+                </select>
+            </div>
+            <div class="form-group" style="margin-bottom: 8px;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <label class="mb-0">Pilih Akun</label>
+                    <div style="display: flex; gap: 8px;">
+                        <button type="button" class="btn-toggle-all" id="bulkCheckAll">Pilih Semua</button>
+                        <button type="button" class="btn-toggle-all" style="background: #fee2e2; color: #b91c1c;" id="bulkResetCheck">Reset</button>
+                    </div>
+                </div>
+            </div>
+            <div class="hutang-list" style="max-height: 220px; overflow-y: auto; border: 1px solid #e5e7eb; border-radius: 10px; padding: 8px;">
+                <% if (typeof accounts !== 'undefined' && accounts.length) { accounts.forEach(acc => { %>
+                <div class="hutang-item">
+                    <input type="checkbox" name="accounts[]" id="bulk_<%= (acc.nick || '').replace(/[^a-zA-Z0-9]/g, '_') %>" class="bulk-account-cb" value="<%= (acc.id || '').replace(/"/g, '&quot;') %>" data-nick="<%= (acc.nick || '').replace(/"/g, '&quot;') %>">
+                    <label for="bulk_<%= (acc.nick || '').replace(/[^a-zA-Z0-9]/g, '_') %>"><%= acc.nick %> <small style="color:#6b7280;">(<%= acc.id %>)</small><% if (acc.pending_wdp) { %> <span style="color:#d97706;">— Hutang</span><% } %></label>
+                </div>
+                <% }); } else { %>
+                <p class="helper-text mb-0">Tidak ada akun.</p>
+                <% } %>
+            </div>
+            <button type="button" class="btn-action btn-blue" style="width: 100%; padding: 14px; margin-top: 12px;" id="bulkSubmitBtn">Konfirmasi & Kirim</button>
+        </form>
+    </div>
+
+    <script>
+        var PASSWORD_TOPUP = '030908';
+        var pendingSubmitForm = null;
+        var currentSaldo = <%= (typeof saldo !== 'undefined' && saldo != null) ? saldo : 0 %>;
+
+        function showModalDetail() { document.getElementById('modalConfirmDetail').classList.add('show'); }
+        function tutupModalDetail() { document.getElementById('modalConfirmDetail').classList.remove('show'); }
+        function showModalPassword() { document.getElementById('modalPassword').classList.add('show'); document.getElementById('inputPassword').value = ''; document.getElementById('passwordError').style.display = 'none'; }
+        function tutupModalPassword() { document.getElementById('modalPassword').classList.remove('show'); document.getElementById('inputPassword').value = ''; document.getElementById('passwordError').style.display = 'none'; }
+
+        function buildDetailSummary(form) {
+            var fd = new FormData(form);
+            var sku = fd.get('sku') || '-';
+            var item = fd.get('item_name') || '-';
+            var target = fd.get('target_data') || '-';
+            var buyer = fd.get('buyer_name') || '-';
+            var priceEl = form.querySelector('input[name="modal_price"]');
+            var price = priceEl && priceEl.value ? parseFloat(priceEl.value) : 0;
+            var qtyEl = form.querySelector('input[name="qty"]');
+            var qty = (qtyEl && parseInt(qtyEl.value, 10)) || 1;
+            var total = price * qty;
+            var saldoSetelah = Math.max(0, currentSaldo - total);
+            return '<div class="modal-detail-row saldo-row"><strong>Saldo saat ini</strong> Rp ' + Number(currentSaldo).toLocaleString('id-ID') + '</div>' +
+                   '<div class="modal-detail-row"><strong>Produk</strong> ' + (item || sku) + '</div>' +
+                   '<div class="modal-detail-row"><strong>Target</strong> ' + target + '</div>' +
+                   '<div class="modal-detail-row"><strong>Catatan</strong> ' + buyer + '</div>' +
+                   '<div class="modal-detail-row"><strong>Harga/unit</strong> Rp ' + Number(price).toLocaleString('id-ID') + '</div>' +
+                   '<div class="modal-detail-row"><strong>Jumlah</strong> ' + qty + '</div>' +
+                   '<div class="modal-detail-row"><strong>Total pembelian</strong> Rp ' + Number(total).toLocaleString('id-ID') + '</div>' +
+                   '<div class="modal-detail-row saldo-row"><strong>Saldo setelah</strong> Rp ' + Number(saldoSetelah).toLocaleString('id-ID') + '</div>';
+        }
+
+        function buildLunasiSummary() {
+            var sel = document.getElementById('lunasiProduct');
+            var opt = sel && sel.options[sel.selectedIndex];
+            if (!opt || !opt.value) return '<p class="modal-detail-row">Pilih produk lunasan dulu.</p>';
+            var price = parseFloat(opt.getAttribute('data-price') || 0);
+            var name = opt.getAttribute('data-name') || opt.textContent || '-';
+            var cbs = document.querySelectorAll('#hutangList .hutang-cb:checked');
+            var totalPacks = 0;
+            var rows = [];
+            for (var i = 0; i < cbs.length; i++) {
+                var item = cbs[i].closest('.hutang-item');
+                var packs = item ? parseInt(item.getAttribute('data-packs'), 10) || 0 : 0;
+                totalPacks += packs;
+                var lbl = item && item.querySelector('label') ? item.querySelector('label').textContent.trim() : cbs[i].value;
+                rows.push(lbl + ' (' + packs + ' paket)');
+            }
+            var total = price * totalPacks;
+            var saldoSetelah = Math.max(0, currentSaldo - total);
+            return '<div class="modal-detail-row saldo-row"><strong>Saldo saat ini</strong> Rp ' + Number(currentSaldo).toLocaleString('id-ID') + '</div>' +
+                   '<div class="modal-detail-row"><strong>Produk</strong> ' + (name || '-') + '</div>' +
+                   '<div class="modal-detail-row"><strong>Harga/unit</strong> Rp ' + Number(price).toLocaleString('id-ID') + '</div>' +
+                   '<div class="modal-detail-row"><strong>Total paket</strong> ' + totalPacks + '</div>' +
+                   '<div class="modal-detail-row"><strong>Total pembelian</strong> Rp ' + Number(total).toLocaleString('id-ID') + '</div>' +
+                   '<div class="modal-detail-row saldo-row"><strong>Saldo setelah</strong> Rp ' + Number(saldoSetelah).toLocaleString('id-ID') + '</div>' +
+                   (rows.length ? '<div class="modal-detail-row" style="font-size:11px;"><strong>Akun</strong> ' + rows.join('; ') + '</div>' : '');
+        }
+
+        function buildBulkSummary() {
+            var sel = document.getElementById('bulkProductSelect');
+            var opt = sel && sel.options[sel.selectedIndex];
+            if (!opt || !opt.value) return '';
+            var price = parseFloat(opt.getAttribute('data-price') || 0);
+            var name = opt.getAttribute('data-name') || opt.textContent || '-';
+            var cbs = document.querySelectorAll('.bulk-account-cb:checked');
+            var count = cbs.length;
+            var total = price * count;
+            var saldoSetelah = Math.max(0, currentSaldo - total);
+            var list = Array.prototype.map.call(cbs, function(c) { return c.closest('.hutang-item') && c.closest('.hutang-item').querySelector('label') ? c.closest('.hutang-item').querySelector('label').textContent.trim() : c.value; }).join(', ');
+            if (list.length > 80) list = list.substring(0, 80) + '...';
+            return '<div class="modal-detail-row saldo-row"><strong>Saldo saat ini</strong> Rp ' + Number(currentSaldo).toLocaleString('id-ID') + '</div>' +
+                   '<div class="modal-detail-row"><strong>Produk</strong> ' + (name || '-') + '</div>' +
+                   '<div class="modal-detail-row"><strong>Harga/unit</strong> Rp ' + Number(price).toLocaleString('id-ID') + '</div>' +
+                   '<div class="modal-detail-row"><strong>Jumlah akun</strong> ' + count + '</div>' +
+                   '<div class="modal-detail-row"><strong>Total pembelian</strong> Rp ' + Number(total).toLocaleString('id-ID') + '</div>' +
+                   '<div class="modal-detail-row saldo-row"><strong>Saldo setelah</strong> Rp ' + Number(saldoSetelah).toLocaleString('id-ID') + '</div>' +
+                   (list ? '<div class="modal-detail-row" style="font-size:11px; word-break:break-all;"><strong>Akun</strong> ' + list + '</div>' : '');
+        }
+
+        document.getElementById('btnLanjutDetail').addEventListener('click', function() {
+            tutupModalDetail();
+            showModalPassword();
+        });
+        
+        // ✅ HANDLE ALL FORM SUBMISSIONS (AFTER PASSWORD VERIFICATION)
+        function submitFormWithHandler(form) {
+            if (!form) {
+                console.log('❌ submitFormWithHandler: form is null');
+                alert('❌ ERROR: Form is null');
+                return;
+            }
+            
+            console.log('🟢 submitFormWithHandler called!');
+            alert('🟢 DEBUG: submitFormWithHandler dipanggil');
+            
+            var fd = new FormData(form);
+            
+            // Convert FormData to items array for processBatch
+            var formType = fd.get('type') || 'topup';
+            var items = [];
+            
+            console.log('📝 Form Type:', formType);
+            
+            if (formType === 'topup') {
+                // Single item
+                items.push({
+                    sku: fd.get('sku'),
+                    customer_no: fd.get('customer_no'),
+                    ref_id: fd.get('ref_id'),
+                    item_name: fd.get('item_name'),
+                    target_data: fd.get('target_data'),
+                    buyer_name: fd.get('buyer_name'),
+                    qty: fd.get('qty') || 1,
+                    packs: fd.get('qty') || 1
+                });
+            } else if (formType === 'lunasi' || formType === 'bulk') {
+                // Multi-account - accounts[] and ref_ids are comma-separated
+                var accountsRaw = fd.getAll('accounts[]') || [];
+                var refIdsStr = fd.get('ref_ids') || '';
+                var refIds = refIdsStr.split(',').map(function(r) { return r.trim(); }).filter(function(r) { return r; });
+                
+                var sku = fd.get('sku');
+                var itemName = fd.get('item_name');
+                var price = fd.get('modal_price') || 0;
+                var buyerName = fd.get('buyer_name') || 'Stok Internal';
+                
+                console.log('🔵 [' + formType.toUpperCase() + '] Accounts received:', accountsRaw);
+                
+                // Get all checked checkboxes to read data-nick attribute
+                var checkboxes = form.querySelectorAll('input[name="accounts[]"]:checked');
+                
+                accountsRaw.forEach(function(account, idx) {
+                    var refId = refIds[idx] || ('REF_' + Date.now() + '_' + idx);
+                    // Find corresponding checkbox to get nick
+                    var checkbox = form.querySelector('input[name="accounts[]"][value="' + account + '"]');
+                    var nick = checkbox ? checkbox.getAttribute('data-nick') : account;
+                    
+                    items.push({
+                        sku: sku,
+                        customer_no: account,
+                        ref_id: refId,
+                        item_name: itemName,
+                        target_data: account,
+                        buyer_name: buyerName,
+                        qty: 1,
+                        packs: 1,
+                        nick: nick  // ← Now send actual nick, not customer_no
+                    });
+                });
+            }
+            
+            console.log('📦 Items:', items);
+            
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', form.action || '/process-order-digi');
+            xhr.setRequestHeader('Content-Type', 'application/json');
+            
+            console.log('🔵 [SUBMIT] Form Type:', formType);
+            console.log('🔵 [SUBMIT] Items:', items);
+            console.log('🔵 [SUBMIT] Payload:', JSON.stringify({ items: items }));
+            
+            xhr.onreadystatechange = function() {
+                console.log('readyState:', xhr.readyState, 'status:', xhr.status);
+                
+                if (xhr.readyState === 4) {
+                    console.log('🟢 [XHR RESPONSE] Status:', xhr.status, 'Response:', xhr.responseText);
+                    var button = form.querySelector('button[type="submit"]');
+                    if (button) { button.disabled = false; button.textContent = button.getAttribute('data-original-text') || 'Kirim'; }
+                    if (xhr.status === 200) {
+                        try {
+                            var resp = JSON.parse(xhr.responseText);
+                            console.log('✅ [SUCCESS] Response parsed:', resp);
+                            if (resp.success || resp.processed) {
+                                console.log('✅✅✅ SUCCESS CONDITION MET');
+                                // ✅ SHOW SUCCESS POPUP
+                                alert('✅ Topup berhasil dikirim ke Digiflazz!\n\nTransaksi: ' + (resp.processed || 1) + ' item\n\nCek Riwayat Topup & Status di halaman ini.');
+                                pendingSubmitForm = null; // 🔄 RESET after success
+                                // ✅ REDIRECT BACK TO DASHBOARD
+                                window.location.href = '/real-stock?success=1&sent=' + (resp.processed || 1);
+                            } else {
+                                console.log('❌ SUCCESS CONDITION NOT MET');
+                                alert('❌ Error: ' + (resp.message || 'Gagal memproses'));
+                                pendingSubmitForm = null; // 🔄 RESET after fail
+                            }
+                        } catch (e) {
+                            console.log('⚠️ [PARSE ERROR]:', e.message);
+                            alert('Topup terkirim. Silakan refresh halaman.');
+                            window.location.href = '/real-stock';
+                        }
+                    } else {
+                        console.log('❌ [HTTP ERROR] Status:', xhr.status);
+                        alert('❌ Error: Gagal mengirim ke server (Status: ' + xhr.status + ')\n\nResponse: ' + xhr.responseText);
+                    }
+                }
+            };
+            
+            xhr.onerror = function() {
+                console.log('🔴 [XHR ERROR] Network error');
+                alert('❌ Network Error: Tidak bisa terhubung ke server');
+                pendingSubmitForm = null; // 🔄 RESET after error
+            };
+            
+            console.log('📤 [SENDING] POST to:', form.action || '/process-order-digi');
+            xhr.send(JSON.stringify({ items: items }));
+            console.log('📤 XHR sent');
+        }
+        document.getElementById('btnSubmitPassword').addEventListener('click', function() {
+            var pwd = document.getElementById('inputPassword').value;
+            if (pwd !== PASSWORD_TOPUP) {
+                document.getElementById('passwordError').style.display = 'block';
+                return;
+            }
+            var btnPwd = document.getElementById('btnSubmitPassword');
+            if (btnPwd) { 
+                btnPwd.disabled = true; 
+                btnPwd.classList.add('loading');
+                btnPwd.textContent = 'Mengirim...'; 
+                btnPwd.innerHTML = 'Mengirim...'; 
+            }
+            
+            console.log('✅ Password verified! pendingSubmitForm:', !!pendingSubmitForm);
+            
+            tutupModalPassword();
+            
+            // CRITICAL: ensure this is called
+            if (pendingSubmitForm) {
+                console.log('📤 Calling submitFormWithHandler with form:', pendingSubmitForm.id);
+                submitFormWithHandler(pendingSubmitForm);
+                pendingSubmitForm = null; 
+            } else {
+                console.log('❌ ERROR: pendingSubmitForm is null!');
+                alert('❌ ERROR: Form reference lost. Please try again.');
+            }
+        });
+
+        (function submitProtection() {
+            var COOLDOWN_MS = 15000;
+            var lastSubmitKey = '';
+            var lastSubmitTime = 0;
+            var submitting = false;
+            function getSubmitKey(form) {
+                var target = (form.querySelector('input[name="target_data"]') && form.querySelector('input[name="target_data"]').value) || '';
+                var sku = (form.querySelector('input[name="sku"]') && form.querySelector('input[name="sku"]').value) || '';
+                return (target + '|' + sku).trim();
+            }
+            function canSubmit(form) {
+                if (submitting) return false;
+                var key = getSubmitKey(form);
+                if (key && key === lastSubmitKey && (Date.now() - lastSubmitTime) < COOLDOWN_MS) return false;
+                return true;
+            }
+            function setCooldown(form) {
+                lastSubmitKey = getSubmitKey(form);
+                lastSubmitTime = Date.now();
+                submitting = true;
+            }
+            window.submitProtection = { setCooldown: setCooldown, canSubmit: canSubmit };
+        })();
+
+        (function() {
+            var form = document.getElementById('realstockForm');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    if (!window.submitProtection.canSubmit(form)) {
+                        alert('Tunggu 15 detik untuk pembelian target yang sama, atau ganti target/akun.');
+                        return;
+                    }
+                    var custNo = document.getElementById('realstockCustomerNo').value || '';
+                    if (!custNo || custNo.replace(/\D/g, '').length < 8) {
+                        alert('User ID + Zone harus minimal 8 digit. Contoh: 123456789 + 11420 = 12345678911420');
+                        return;
+                    }
+                    document.getElementById('realstockRefId').value = 'REF_' + Date.now();
+                    window.submitProtection.setCooldown(form);
+                    var btn = document.getElementById('btnSubmitRealstock');
+                    if (btn) { btn.disabled = true; btn.textContent = 'Mengirim...'; btn.innerHTML = 'Mengirim...'; }
+                    document.getElementById('detailSummary').innerHTML = buildDetailSummary(form);
+                    pendingSubmitForm = form;
+                    showModalDetail();
+                });
+            }
+            var modalForm = document.getElementById('modalRealstockForm');
+            if (modalForm) {
+                modalForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    var targetId = (document.getElementById('inputTargetId').value || '').trim();
+                    var targetZone = (document.getElementById('inputTargetZone').value || '').trim();
+                    var custNo = (targetId + targetZone).replace(/\D/g, '');
+                    if (!custNo || custNo.length < 8) {
+                        alert('User ID + Zone harus minimal 8 digit.');
+                        return;
+                    }
+                    document.getElementById('inputCustomerNo').value = targetId + targetZone;
+                    document.getElementById('inputRefId').value = 'REF_' + Date.now();
+                    if (!window.submitProtection.canSubmit(modalForm)) {
+                        alert('Tunggu 15 detik untuk pembelian target yang sama, atau ganti target/akun.');
+                        return;
+                    }
+                    window.submitProtection.setCooldown(modalForm);
+                    var btn = document.getElementById('btnSubmitModal');
+                    if (btn) { btn.disabled = true; btn.textContent = 'Mengirim...'; btn.innerHTML = 'Mengirim...'; }
+                    document.getElementById('detailSummary').innerHTML = buildDetailSummary(modalForm);
+                    pendingSubmitForm = modalForm;
+                    document.getElementById('modalOrder').classList.remove('show');
+                    showModalDetail();
+                });
+            }
+            var inputQtyVis = document.getElementById('inputQtyVisible');
+            var inputQtyHidden = document.getElementById('inputQty');
+            if (inputQtyVis && inputQtyHidden) {
+                inputQtyVis.addEventListener('input', function() { inputQtyHidden.value = Math.max(1, parseInt(this.value, 10) || 1); });
+                inputQtyVis.addEventListener('change', function() { inputQtyHidden.value = Math.max(1, parseInt(this.value, 10) || 1); this.value = inputQtyHidden.value; });
+            }
+        })();
+
+        (function bulkSheet() {
+            var btnBulk = document.getElementById('btnBulkFill');
+            var overlayBulk = document.getElementById('overlayBulk');
+            var sheetBulk = document.getElementById('sheetBulk');
+            var bulkProductSelect = document.getElementById('bulkProductSelect');
+            var bulkSku = document.getElementById('bulkSku');
+            var bulkItemName = document.getElementById('bulkItemName');
+            var bulkPrice = document.getElementById('bulkPrice');
+            function syncBulkProduct() {
+                var opt = bulkProductSelect && bulkProductSelect.options[bulkProductSelect.selectedIndex];
+                if (opt && opt.value) {
+                    if (bulkSku) bulkSku.value = opt.value;
+                    if (bulkItemName) bulkItemName.value = opt.getAttribute('data-name') || '';
+                    if (bulkPrice) bulkPrice.value = opt.getAttribute('data-price') || 0;
+                }
+            }
+            if (bulkProductSelect) bulkProductSelect.addEventListener('change', syncBulkProduct);
+            if (btnBulk && overlayBulk && sheetBulk) {
+                btnBulk.addEventListener('click', function() { syncBulkProduct(); overlayBulk.classList.add('active'); sheetBulk.classList.add('active'); });
+            }
+            window.tutupBulkSheet = function() {
+                if (overlayBulk) overlayBulk.classList.remove('active');
+                if (sheetBulk) sheetBulk.classList.remove('active');
+            };
+            var bulkCheckAll = document.getElementById('bulkCheckAll');
+            var bulkResetCheck = document.getElementById('bulkResetCheck');
+            var bulkCbs = document.querySelectorAll('.bulk-account-cb');
+            if (bulkCheckAll && bulkCbs.length) {
+                bulkCheckAll.addEventListener('click', function() {
+                    var allChecked = Array.prototype.every.call(bulkCbs, function(c) { return c.checked; });
+                    Array.prototype.forEach.call(bulkCbs, function(c) { c.checked = !allChecked; });
+                    bulkCheckAll.textContent = allChecked ? 'Pilih Semua' : 'Batal Pilih';
+                });
+            }
+            if (bulkResetCheck && bulkCbs.length) {
+                bulkResetCheck.addEventListener('click', function() {
+                    Array.prototype.forEach.call(bulkCbs, function(c) { c.checked = false; });
+                    if (bulkCheckAll) bulkCheckAll.textContent = 'Pilih Semua';
+                });
+            }
+            var bulkSubmitBtn = document.getElementById('bulkSubmitBtn');
+            var bulkForm = document.getElementById('bulkForm');
+            if (bulkSubmitBtn && bulkForm) {
+                bulkSubmitBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    syncBulkProduct();
+                    var checked = document.querySelectorAll('.bulk-account-cb:checked');
+                    if (!bulkProductSelect || !bulkProductSelect.value) { alert('Pilih produk dulu.'); return; }
+                    if (checked.length === 0) { alert('Pilih minimal satu akun.'); return; }
+                    // ✅ Generate ref_ids for each account
+                    var refIds = [];
+                    checked.forEach(function() {
+                        refIds.push('REF_BULK_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9));
+                    });
+                    document.getElementById('bulkRefIds').value = refIds.join(',');
+                    bulkSubmitBtn.disabled = true;
+                    bulkSubmitBtn.classList.add('loading');
+                    bulkSubmitBtn.textContent = 'Mengirim...';
+                    bulkSubmitBtn.innerHTML = 'Mengirim...';
+                    document.getElementById('detailSummary').innerHTML = buildBulkSummary();
+                    pendingSubmitForm = bulkForm;
+                    tutupBulkSheet();
+                    showModalDetail();
+                });
+            }
+        })();
+
+        (function() {
+            var btn = document.getElementById('btnToggleHutang');
+            var cbs = document.querySelectorAll('#hutangList .hutang-cb');
+            if (!btn || !cbs.length) return;
+            btn.addEventListener('click', function() {
+                var allChecked = Array.prototype.every.call(cbs, function(c) { return c.checked; });
+                Array.prototype.forEach.call(cbs, function(c) { c.checked = !allChecked; });
+                btn.textContent = allChecked ? 'Pilih Semua' : 'Batal Pilih';
+            });
+        })();
+        (function lunasiForm() {
+            var form = document.getElementById('formLunasi');
+            var sel = document.getElementById('lunasiProduct');
+            if (!form || !sel) return;
+            function syncLunasi() {
+                var o = sel.options[sel.selectedIndex];
+                if (o && o.value) {
+                    document.getElementById('lunasiSku').value = o.value;
+                    document.getElementById('lunasiItemName').value = o.getAttribute('data-name') || '';
+                    document.getElementById('lunasiPrice').value = o.getAttribute('data-price') || 0;
+                }
+            }
+            sel.addEventListener('change', syncLunasi);
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                syncLunasi();
+                var checked = form.querySelectorAll('input[name="accounts[]"]:checked');
+                if (!checked.length) {
+                    alert('Pilih minimal satu akun untuk dilunasi.');
+                    return;
+                }
+                // ✅ Generate ref_ids for each account
+                var refIds = [];
+                checked.forEach(function() {
+                    refIds.push('REF_LUNASI_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9));
+                });
+                document.getElementById('lunasiRefIds').value = refIds.join(',');
+                document.getElementById('detailSummary').innerHTML = buildLunasiSummary();
+                pendingSubmitForm = form;
+                var btn = document.getElementById('btnSubmitLunasi');
+                if (btn) { 
+                    btn.disabled = true; 
+                    btn.classList.add('loading');
+                    btn.textContent = 'Memproses...'; 
+                }
+                showModalDetail();
+            });
+        })();
+
+        function syncModalTarget() {
+            var idEl = document.getElementById('inputTargetId');
+            var zoneEl = document.getElementById('inputTargetZone');
+            var targetEl = document.getElementById('inputTargetData');
+            var idVal = (idEl && idEl.value || '').trim();
+            var zoneVal = (zoneEl && zoneEl.value || '').trim();
+            if (targetEl) targetEl.value = idVal && zoneVal ? (idVal + ' (' + zoneVal + ')') : idVal;
+        }
+        function bukaModal(sku, nama, harga) {
+            document.getElementById('inputSku').value = sku;
+            document.getElementById('inputName').value = nama;
+            document.getElementById('inputPrice').value = harga;
+            document.getElementById('namaProduk').innerText = nama;
+            document.getElementById('modalOrder').classList.add('show');
+        }
+        var inputTargetId = document.getElementById('inputTargetId');
+        var inputTargetZone = document.getElementById('inputTargetZone');
+        if (inputTargetId) inputTargetId.addEventListener('input', syncModalTarget);
+        if (inputTargetZone) inputTargetZone.addEventListener('input', syncModalTarget);
+
+        (function testTopupHistoryBtn() {
+            var btn = document.getElementById('btnTestTopupHistory');
+            if (!btn) return;
+            btn.addEventListener('click', function() {
+                btn.disabled = true;
+                btn.textContent = 'Mengirim...';
+                fetch('/api/test-topup-history', { method: 'POST', headers: { 'Content-Type': 'application/json' } })
+                    .then(function(r) { return r.json(); })
+                    .then(function(json) {
+                        if (json.success) {
+                            alert(json.message || 'Entri simulasi ditambah. Cek tabel Riwayat Topup.');
+                            window.location.reload();
+                        }
+                    })
+                    .catch(function() { alert('Gagal.'); })
+                    .finally(function() { btn.disabled = false; btn.textContent = '🧪 Test simpan riwayat'; });
+            });
+        })();
+    </script>
+
+    <%- include('./bottom_nav') %>
+</body>
+</html>

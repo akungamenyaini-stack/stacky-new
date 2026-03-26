@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width:100%; initial-scale=1; maximum-scale=1; user-scalable=no; viewport-fit=cover">
+    <title>Market Radar</title>
+    <link rel="stylesheet" href="/css/store.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .row-me { background: var(--primary-bg) !important; border-left: 4px solid var(--primary); }
+        .badge-rank { width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; background: #eee; border-radius: 50%; font-size: 0.65rem; font-weight: bold; }
+        .chart-box { height: 200px; min-height: 180px; position: relative; width: 100%; }
+        .scan-url-row { display: flex; gap: 8px; align-items: stretch; margin-top: 8px; flex-wrap: wrap; }
+        .scan-url-row .input-box { flex: 1; min-width: 0; margin-bottom: 0; font-size: 12px; }
+        .scan-url-row .btn { flex-shrink: 0; white-space: nowrap; }
+        .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+        .stat-card { background: var(--surface); border-radius: var(--radius); padding: 12px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border: 1px solid rgba(0,0,0,0.04); }
+        .stat-card.primary { background: var(--primary); color: white; }
+        .stat-card.success { background: var(--success); color: white; }
+        .stat-card small { display: block; font-size: 10px; opacity: 0.9; margin-bottom: 2px; }
+        .stat-card strong { font-size: 14px; }
+        .filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+        .filter-row label { font-size: 11px; color: var(--text-sec); font-weight: 600; }
+        .filter-row select { padding: 8px 10px; border-radius: 10px; border: 1px solid #e5e7eb; font-size: 12px; min-width: 0; max-width: 100%; }
+        .data-table { width: 100%; min-width: 320px; font-size: 11px; border-collapse: collapse; }
+        .data-table th { text-align: left; padding: 8px 6px; background: #f9fafb; color: var(--text-sec); font-weight: 600; text-transform: uppercase; font-size: 9px; }
+        .data-table td { padding: 6px; border-top: 1px solid #f3f4f6; }
+        .data-table .num { text-align: right; }
+        .data-table .center { text-align: center; }
+        .info-db { font-size: 10px; color: var(--text-sec); margin-top: 6px; line-height: 1.4; }
+        .analysis-section { margin-bottom: 16px; }
+        .analysis-section .card { margin-bottom: 10px; }
+        .analysis-mode-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+        .analysis-mode-row select { flex: 1; min-width: 120px; padding: 8px 10px; border-radius: 10px; font-size: 12px; }
+        .charts-row { display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px; }
+        .charts-row .card { padding: 12px; }
+        .charts-row .card h6 { margin: 0 0 8px; font-size: 11px; color: var(--text-sec); font-weight: 700; }
+        .period-badge { display: inline-block; background: var(--primary-bg); color: var(--primary); padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 600; margin-bottom: 8px; }
+        .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    </style>
+</head>
+<body style="padding-bottom: 120px;">
+
+    <div class="header">
+        <h1>Market Radar</h1>
+        <a href="/" class="btn" style="width: auto; padding: 8px 12px; background: #f0f2f5; color: var(--primary); text-decoration: none;">
+            <i class="ph-bold ph-arrow-left"></i> Kembali
+        </a>
+    </div>
+
+    <div class="container">
+        <div class="card" style="margin-bottom: 12px;">
+            <h3 style="margin: 0 0 6px; font-size: 12px; text-transform: uppercase; color: var(--text-sec); letter-spacing: 0.5px;">
+                <i class="ph-bold ph-magnifying-glass"></i> Target URL
+            </h3>
+            <p class="info-db">Scan manual tidak disimpan. Riwayat scan otomatis: <code>analysis.json</code>. Reset setiap <strong>tahun baru</strong>. Tiap scan disimpan dengan tanggal & bulan.</p>
+            <div class="scan-url-row">
+                <input type="text" id="urlInput" class="input-box" placeholder="URL API Itemku" value="https://api-gateway.itemku.com/v2/product/search?is_include_game=1&is_include_item_type=1&is_include_item_info_group=0&is_include_item_info=1&is_include_order_record=1&is_from_web=1&exclude_sharing_account_eligible=1&use_simple_pagination=1&per_page=60&page=1&sort=cheap&is_default_product_list=0&is_auto_delivery_first=0&is_enough_stock=1&platform_id=2&query=starlight%20card&is_exclusive=false&is_include_instant_delivery=true&country_codes[]=ID">
+                <button type="button" id="scanBtn" class="btn btn-primary" style="padding: 12px 16px;" onclick="analisa()">
+                    <i class="ph-bold ph-magnifying-glass"></i> SCAN
+                </button>
+            </div>
+        </div>
+
+        <div class="analysis-section card" style="margin-bottom: 12px;">
+            <h3 style="margin: 0 0 8px; font-size: 12px; text-transform: uppercase; color: var(--text-sec); letter-spacing: 0.5px;">
+                <i class="ph-bold ph-calendar"></i> Lihat analisis (tahun ini)
+            </h3>
+            <div class="analysis-mode-row">
+                <select id="analysisMode">
+                    <option value="live">Hari ini (hasil scan)</option>
+                    <option value="date">Pilih tanggal</option>
+                    <option value="week">Per minggu</option>
+                    <option value="month">Per bulan</option>
+                </select>
+                <select id="analysisDate" style="display: none;">
+                    <option value="">-- Pilih tanggal --</option>
+                    <% if (typeof scanDates !== 'undefined' && scanDates && scanDates.length) { scanDates.forEach(function(s){ %>
+                    <option value="<%= s.scan_date %>"><%= s.date_label %></option>
+                    <% }); } %>
+                </select>
+                <select id="analysisWeek" style="display: none;"></select>
+                <select id="analysisMonth" style="display: none;"></select>
+                <select id="analysisYear" style="display: none; max-width: 90px;"></select>
+                <button type="button" id="btnLoadAnalysis" class="btn btn-primary" style="padding: 8px 14px; display: none;" onclick="loadAnalysis()">Muat</button>
+            </div>
+        </div>
+
+        <div id="resultArea" style="display: none;">
+            <div id="periodBadge" class="period-badge" style="display: none;"></div>
+            <div class="stats-row">
+                <div class="stat-card success">
+                    <small>Termurah</small>
+                    <strong id="resLow">Rp 0</strong>
+                </div>
+                <div class="stat-card">
+                    <small>Total Toko</small>
+                    <strong id="resCount">0</strong>
+                </div>
+                <div class="stat-card primary">
+                    <small>Posisi "Hai Imam"</small>
+                    <strong id="resRank">-</strong>
+                </div>
+            </div>
+            <div id="totalTerjualRow" style="display: none; margin-bottom: 10px; padding: 10px; background: var(--primary-bg); border-radius: 10px; font-size: 12px; font-weight: 700; color: var(--primary);">
+                Total terjual periode: <span id="totalTerjualVal">0</span>
+            </div>
+
+            <div class="card" style="margin-bottom: 10px;">
+                <div class="filter-row">
+                    <label>Urutkan:</label>
+                    <select id="sortSelect">
+                        <option value="price_asc">Harga termurah</option>
+                        <option value="price_desc">Harga termahal</option>
+                        <option value="sales_desc">Penjualan terbanyak</option>
+                        <option value="sales_asc">Penjualan paling sedikit</option>
+                        <option value="stock_desc">Stok terbanyak</option>
+                        <option value="failed_asc">Gagal paling sedikit</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="charts-row">
+                <div class="card">
+                    <h6>Dominasi Penjualan (Top 5)</h6>
+                    <div class="chart-box"><canvas id="shareChart"></canvas></div>
+                </div>
+                <div class="card">
+                    <h6>Komparasi Harga</h6>
+                    <div class="chart-box"><canvas id="priceChart"></canvas></div>
+                </div>
+            </div>
+
+            <div class="card" style="padding: 0; overflow: hidden;">
+                <div style="padding: 12px; border-bottom: 1px solid #f3f4f6;">
+                    <h6 style="margin: 0; font-size: 12px; font-weight: 700; color: var(--text-main);"><i class="ph-bold ph-list"></i> Data Kompetitor</h6>
+                </div>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th class="center">#</th>
+                                <th>Toko</th>
+                                <th>Harga</th>
+                                <th class="center">Sold</th>
+                                <th class="center" id="thPeriod" title="Terjual periode">Hari ini</th>
+                                <th class="center">Gagal</th>
+                                <th class="center">Stok</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var chart1 = null, chart2 = null;
+        var lastScanData = null;
+        var currentMode = 'live';
+
+        (function initAnalysisMode() {
+            var mode = document.getElementById('analysisMode');
+            var dateSel = document.getElementById('analysisDate');
+            var weekSel = document.getElementById('analysisWeek');
+            var monthSel = document.getElementById('analysisMonth');
+            var yearSel = document.getElementById('analysisYear');
+            var btnLoad = document.getElementById('btnLoadAnalysis');
+            var y = new Date().getFullYear();
+            var i, opt;
+            if (yearSel) {
+                for (i = y; i >= y - 1; i--) { opt = document.createElement('option'); opt.value = i; opt.textContent = i; yearSel.appendChild(opt); }
+            }
+            if (weekSel) {
+                for (i = 1; i <= 53; i++) { opt = document.createElement('option'); opt.value = i; opt.textContent = 'Minggu ' + i; weekSel.appendChild(opt); }
+                weekSel.value = getWeekNumber(new Date());
+            }
+            if (monthSel) {
+                var months = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+                for (i = 0; i < 12; i++) { opt = document.createElement('option'); opt.value = i + 1; opt.textContent = months[i]; monthSel.appendChild(opt); }
+                monthSel.value = new Date().getMonth() + 1;
+            }
+            function toggle() {
+                var v = mode.value;
+                dateSel.style.display = v === 'date' ? 'inline-block' : 'none';
+                weekSel.style.display = v === 'week' ? 'inline-block' : 'none';
+                monthSel.style.display = v === 'month' ? 'inline-block' : 'none';
+                yearSel.style.display = (v === 'week' || v === 'month') ? 'inline-block' : 'none';
+                btnLoad.style.display = (v === 'date' || v === 'week' || v === 'month') ? 'inline-block' : 'none';
+            }
+            mode.addEventListener('change', toggle);
+            toggle();
+        })();
+
+        function getWeekNumber(d) {
+            d = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+            d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
+            var y = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+            return Math.ceil((((d - y) / 86400000) + 1) / 7);
+        }
+
+        function loadAnalysis() {
+            var mode = document.getElementById('analysisMode').value;
+            var url;
+            if (mode === 'date') {
+                var date = document.getElementById('analysisDate').value;
+                if (!date) { alert('Pilih tanggal dulu.'); return; }
+                url = '/api/analysis-by-date?date=' + encodeURIComponent(date);
+            } else if (mode === 'week') {
+                var year = document.getElementById('analysisYear').value;
+                var week = document.getElementById('analysisWeek').value;
+                url = '/api/analysis-by-week?year=' + year + '&week=' + week;
+            } else if (mode === 'month') {
+                var year = document.getElementById('analysisYear').value;
+                var month = document.getElementById('analysisMonth').value;
+                url = '/api/analysis-by-month?year=' + year + '&month=' + month;
+            } else return;
+            fetch(url).then(function (r) { return r.json(); }).then(function (json) {
+                if (json.success) {
+                    lastScanData = json.data;
+                    currentMode = mode;
+                    applySortAndRender(lastScanData);
+                    var badge = document.getElementById('periodBadge');
+                    var totalRow = document.getElementById('totalTerjualRow');
+                    var totalVal = document.getElementById('totalTerjualVal');
+                    var thPeriod = document.getElementById('thPeriod');
+                    if (json.data.date_label) {
+                        badge.textContent = json.data.date_label;
+                        badge.style.display = 'block';
+                    }
+                    if (json.data.totalTerjual != null) {
+                        totalVal.textContent = json.data.totalTerjual;
+                        totalRow.style.display = 'block';
+                    } else {
+                        totalRow.style.display = 'none';
+                    }
+                    thPeriod.title = (mode === 'week' || mode === 'month') ? 'Terjual periode' : 'Terjual hari ini';
+                    thPeriod.textContent = (mode === 'week' || mode === 'month') ? 'Periode' : 'Hari ini';
+                } else {
+                    alert(json.message || 'Gagal memuat.');
+                }
+            }).catch(function () { alert('Gagal memuat data.'); });
+        }
+
+        function analisa() {
+            var btn = document.getElementById('scanBtn');
+            var urlInput = document.getElementById('urlInput');
+            var url = (urlInput && urlInput.value || '').trim();
+            if (!url) { alert('URL tidak boleh kosong.'); return; }
+            if (btn) { btn.disabled = true; btn.innerHTML = '<i class="ph-bold ph-circle-dashed"></i> ...'; }
+
+            fetch('/api/scan-price', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ url: url })
+            })
+            .then(function (res) { return res.json(); })
+            .then(function (json) {
+                if (json.success) {
+                    lastScanData = json.data;
+                    currentMode = 'live';
+                    document.getElementById('periodBadge').style.display = 'none';
+                    document.getElementById('totalTerjualRow').style.display = 'none';
+                    document.getElementById('thPeriod').textContent = 'Hari ini';
+                    applySortAndRender(lastScanData);
+                } else {
+                    alert(json.message || 'Scan gagal.');
+                }
+            })
+            .catch(function () {
+                alert('Error koneksi. Pastikan server jalan dan URL benar.');
+            })
+            .finally(function () {
+                if (btn) { btn.disabled = false; btn.innerHTML = '<i class="ph-bold ph-magnifying-glass"></i> SCAN'; }
+            });
+        }
+
+        function getSortedList(data) {
+            var list = (data.allCompetitors || []).slice();
+            var sortVal = (document.getElementById('sortSelect') || {}).value || 'price_asc';
+            if (sortVal === 'price_asc') list.sort(function (a, b) { return a.price - b.price; });
+            else if (sortVal === 'price_desc') list.sort(function (a, b) { return b.price - a.price; });
+            else if (sortVal === 'sales_desc') list.sort(function (a, b) { return (b.sales || 0) - (a.sales || 0); });
+            else if (sortVal === 'sales_asc') list.sort(function (a, b) { return (a.sales || 0) - (b.sales || 0); });
+            else if (sortVal === 'stock_desc') list.sort(function (a, b) { return (b.stock || 0) - (a.stock || 0); });
+            else if (sortVal === 'failed_asc') list.sort(function (a, b) { return (a.failed || 0) - (b.failed || 0); });
+            list.forEach(function (c, i) { c.rank = i + 1; });
+            return list;
+        }
+
+        function applySortAndRender(data) {
+            var list = getSortedList(data);
+            document.getElementById('resLow').textContent = 'Rp ' + (data.lowPrice || 0).toLocaleString();
+            document.getElementById('resCount').textContent = data.competitors || 0;
+            document.getElementById('resRank').textContent = data.myRank || '-';
+
+            var periodVal = currentMode === 'week' || currentMode === 'month' ? 'soldInPeriod' : 'soldToday';
+            var tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+            list.forEach(function (item) {
+                var isMe = item.isMe;
+                var sold = item.soldInPeriod != null ? item.soldInPeriod : (item.soldToday != null ? item.soldToday : '');
+                var tr = document.createElement('tr');
+                if (isMe) tr.classList.add('row-me');
+                tr.innerHTML =
+                    '<td class="center"><span class="badge-rank">' + item.rank + '</span></td>' +
+                    '<td>' + (item.name || '') + (isMe ? ' <i class="ph-fill ph-check-circle" style="color: var(--primary);"></i>' : '') + '</td>' +
+                    '<td style="font-weight: 700; color: var(--success);">Rp ' + (item.price || 0).toLocaleString() + '</td>' +
+                    '<td class="center" style="font-weight: 700;">' + (item.sales !== undefined && item.sales !== null ? item.sales : '-') + '</td>' +
+                    '<td class="center" style="color: var(--text-sec);">' + (sold !== '' ? sold : '-') + '</td>' +
+                    '<td class="center ' + (item.failed > 0 ? 'font-weight: 700; color: var(--danger);' : 'color: var(--text-sec);') + '">' + (item.failed !== undefined && item.failed !== null ? item.failed : '-') + '</td>' +
+                    '<td class="center" style="color: var(--text-sec);">' + (item.stock !== undefined && item.stock !== null ? item.stock : '-') + '</td>';
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById('resultArea').style.display = 'block';
+            renderCharts(list);
+        }
+
+        document.getElementById('sortSelect').addEventListener('change', function () {
+            if (lastScanData) applySortAndRender(lastScanData);
+        });
+
+        function renderCharts(list) {
+            var top = list.slice(0, 5);
+            var myData = list.find(function (x) { return x.isMe; });
+            if (myData && top.indexOf(myData) === -1) top.push(myData);
+            var labels = top.map(function (x) { return x.isMe ? 'SAYA' : (x.name || '').substring(0, 8); });
+            var salesData = top.map(function (x) { return x.sales || 0; });
+            var prices = top.map(function (x) { return x.price || 0; });
+            var colors = top.map(function (x) { return x.isMe ? 'rgb(0, 122, 255)' : '#e9ecef'; });
+
+            if (chart1) chart1.destroy();
+            chart1 = new Chart(document.getElementById('shareChart'), {
+                type: 'doughnut',
+                data: { labels: labels, datasets: [{ data: salesData, backgroundColor: ['#4e73df', '#1cc88a', '#36b9cc', '#f6c23e', '#e74a3b', '#858796'] }] },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+            });
+            if (chart2) chart2.destroy();
+            chart2 = new Chart(document.getElementById('priceChart'), {
+                type: 'bar',
+                data: { labels: labels, datasets: [{ label: 'Harga', data: prices, backgroundColor: colors }] },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: false } } }
+            });
+        }
+    </script>
+
+    <%- include('./bottom_nav') %>
+</body>
+</html>

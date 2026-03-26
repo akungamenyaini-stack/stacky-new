@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kasir Itemku</title>
+    <link rel="stylesheet" href="/css/store.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        .card-form { cursor: default; }
+        .card-form:active { transform: none; background: var(--surface); }
+        .card-data-pesanan { border-left: 4px solid var(--primary); }
+        .select-box { width: 100%; padding: 14px; background: #F2F2F7; border: 1px solid transparent; border-radius: 12px; font-size: 16px; color: var(--text-main); font-weight: 600; }
+        .select-box:focus { background: white; border-color: var(--primary); outline: none; }
+        .flex-row-wrap { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+        .flex-row-wrap .input-box { flex: 1; min-width: 80px; margin-bottom: 0; }
+        .btn-qty { width: 44px; height: 44px; border-radius: 12px; background: #f0f2f5; color: var(--text-main); font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    </style>
+</head>
+<body style="padding-bottom: 100px;">
+
+    <!-- ✓ ISSUE #5: Expose gameConfig to client-side JavaScript -->
+    <script>
+        const gameConfig = <%- JSON.stringify(gameConfig || { limits: { wdp_daily_reward: 20, cap_potential: 140, target_dm: 300 } }) %>;
+    </script>
+
+    <div class="header">
+        <h1>Kasir</h1>
+        <a href="/" class="btn" style="width: auto; padding: 8px 12px; background: #f0f2f5; color: var(--primary); text-decoration: none;">
+            <i class="ph-bold ph-arrow-left"></i> Kembali
+        </a>
+    </div>
+
+    <div class="container">
+        <form action="/process-order" method="POST" onsubmit="this.querySelector('button[type=submit]').disabled=true">
+
+            <!-- Card 1: Data Pesanan (border-left primary, orderId menonjol) -->
+            <div class="card card-form card-data-pesanan" style="margin-bottom: 12px;">
+                <h3 style="margin: 0 0 12px; font-size: 13px; text-transform: uppercase; color: var(--text-sec); letter-spacing: 0.5px;">
+                    <i class="ph-bold ph-receipt"></i> Data Pesanan
+                </h3>
+                <label style="font-size: 12px; color: var(--text-sec); margin-bottom: 4px; display: block;">Produk / Layanan</label>
+                <select id="productSelect" class="select-box" style="margin-bottom: 12px;" onchange="updateProduct()">
+                    <% products.forEach(p => { %>
+                        <option value="<%= p.name %>" data-price="<%= p.price %>"><%= p.name %> (Modal: <%= p.price %>)</option>
+                    <% }) %>
+                    <option value="custom" data-price="0">-- Input Manual --</option>
+                </select>
+                <input type="hidden" name="item" id="realItemName">
+
+                <div class="flex-row" style="margin-bottom: 12px; gap: 10px;">
+                    <div style="flex: 1;">
+                        <label style="font-size: 12px; color: var(--text-sec);">Total Beban (DM)</label>
+                        <input type="number" id="totalCost" class="input-box" readonly style="font-weight: 700; color: var(--danger);">
+                    </div>
+                    <div style="display: flex; align-items: flex-end; gap: 6px;">
+                        <button type="button" class="btn-qty" onclick="modQty(-1)">−</button>
+                        <input type="number" name="qty" id="qtyInput" class="input-box" value="1" min="1" style="width: 56px; text-align: center; font-weight: 700;" oninput="calculateTotal()">
+                        <button type="button" class="btn-qty" onclick="modQty(1)">+</button>
+                    </div>
+                </div>
+
+                <!-- === HARGA PENJUALAN (dengan opsi override) === -->
+                <div style="background: #fff9e6; border: 1px solid #ffe4a3; border-radius: 12px; padding: 12px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                    <i class="ph-fill ph-warning" style="color: #f5a623; font-size: 16px;"></i>
+                    <div style="flex: 1; font-size: 12px; color: #333;">
+                        <span style="font-weight: 600;">Harga Jual: <span id="defaultSellingPrice" style="color: var(--danger); font-weight: 700;">Rp 0</span></span>
+                        <br><small style="color: var(--text-sec);">Dari pengaturan produk</small>
+                    </div>
+                </div>
+
+                <label style="font-size: 12px; color: var(--text-sec); display: flex; align-items: center; gap: 6px; margin-bottom: 8px; cursor: pointer;">
+                    <input type="checkbox" name="selling_price_override_enabled" id="overrideCheckbox" style="cursor: pointer;" onchange="togglePriceOverride()">
+                    <span>Ubah harga penjualan?</span>
+                </label>
+
+                <div id="overridePriceGroup" style="display: none; gap: 10px; margin-bottom: 12px;">
+                    <input type="number" name="selling_price" id="sellingPriceInput" class="input-box" placeholder="Harga penjualan (Rp)" style="margin-bottom: 8px;">
+                    <input type="text" name="selling_price_override_reason" class="input-box" placeholder="Alasan override (opsional)" style="margin-bottom: 0;">
+                </div>
+
+                <label style="font-size: 12px; color: var(--text-sec); margin-bottom: 4px; display: block;">Nomor Pesanan (ID Transaksi Itemku) <span style="color: var(--danger);">*</span></label>
+                <input type="text" name="orderId" class="input-box" placeholder="Contoh: OD123..." required style="font-weight: 700; font-size: 15px; margin-bottom: 12px;">
+
+                <label style="font-size: 12px; color: var(--text-sec); margin-bottom: 4px; display: block;">Target (ID Game & Zone)</label>
+                <div class="flex-row-wrap" style="margin-bottom: 0;">
+                    <input type="text" name="targetId" class="input-box" placeholder="ID Game" required>
+                    <input type="text" name="targetZone" class="input-box" placeholder="Zone ID" required>
+                    <input type="text" name="targetNick" class="input-box" placeholder="Nickname">
+                </div>
+            </div>
+
+            <!-- Card 2: Sumber Stok (dropdown: Admin - Sisa X DM) -->
+            <div class="card card-form" style="margin-bottom: 12px;">
+                <h3 style="margin: 0 0 8px; font-size: 13px; text-transform: uppercase; color: var(--text-sec); letter-spacing: 0.5px;">
+                    <i class="ph-fill ph-package"></i> Sumber Stok
+                </h3>
+                <p style="font-size: 12px; color: var(--text-sec); margin: 0 0 10px;" id="helperText">Menghitung rekomendasi...</p>
+                <select name="akunAdmin" id="accountSelector" class="select-box" required>
+                    <option value="" disabled selected>-- Pilih Akun Gudang --</option>
+                </select>
+            </div>
+
+            <!-- Card 3: Target / Data Pembeli -->
+            <div class="card card-form" style="margin-bottom: 16px;">
+                <h3 style="margin: 0 0 8px; font-size: 13px; text-transform: uppercase; color: var(--text-sec); letter-spacing: 0.5px;">
+                    <i class="ph-fill ph-user-circle"></i> Data Pembeli
+                </h3>
+                <input type="text" name="buyer" class="input-box" placeholder="Nama Pembeli (Itemku)" required style="font-weight: 600;">
+            </div>
+
+            <button type="submit" class="btn-primary" style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+                <i class="ph-bold ph-paper-plane-right" style="font-size: 20px;"></i> Proses Order
+            </button>
+        </form>
+    </div>
+
+    <script>
+        const accountsData = <%- JSON.stringify(accounts) %>;
+
+        window.onload = function() { updateProduct(); };
+
+        function updateProduct() {
+            const select = document.getElementById('productSelect');
+            const selectedOpt = select.options[select.selectedIndex];
+            const price = parseInt(selectedOpt.getAttribute('data-price')) || 0;
+            window.currentBasePrice = price;
+            window.currentDefaultSellingPrice = price;
+            
+            // Update harga penjualan default
+            document.getElementById('defaultSellingPrice').innerText = 'Rp ' + price.toLocaleString('id-ID');
+            
+            const qty = parseInt(document.getElementById('qtyInput').value) || 1;
+            const itemName = selectedOpt.value === 'custom' ? 'Custom Item' : selectedOpt.value;
+            document.getElementById('realItemName').value = qty + 'x ' + itemName;
+            calculateTotal();
+        }
+
+        function togglePriceOverride() {
+            const checkbox = document.getElementById('overrideCheckbox');
+            const group = document.getElementById('overridePriceGroup');
+            const input = document.getElementById('sellingPriceInput');
+            
+            if (checkbox.checked) {
+                group.style.display = 'flex';
+                group.style.flexDirection = 'column';
+                input.value = window.currentDefaultSellingPrice || 0;
+                input.focus();
+            } else {
+                group.style.display = 'none';
+                input.value = '';
+                // Remove the hidden input's value to not submit override
+                document.querySelector('input[name="selling_price"]').value = '';
+            }
+        }
+
+        function modQty(val) {
+            const el = document.getElementById('qtyInput');
+            let v = parseInt(el.value) + val;
+            if (v < 1) v = 1;
+            el.value = v;
+            updateProduct();
+        }
+
+        function calculateTotal() {
+            const qty = parseInt(document.getElementById('qtyInput').value) || 1;
+            const total = (window.currentBasePrice || 0) * qty;
+            document.getElementById('totalCost').value = total;
+            document.getElementById('helperText').innerText = 'Mencari akun untuk ' + qty + ' item...';
+            renderAccountList(total, window.currentBasePrice || 0, qty);
+        }
+
+        function renderAccountList(totalCost, unitPrice, qty) {
+            const select = document.getElementById('accountSelector');
+            select.innerHTML = '<option value="" disabled selected>-- Pilih Akun Gudang --</option>';
+
+            // ✓ ISSUE #5 FIX: Use gameConfig.limits.wdp_daily_reward from backend
+            const wdpDailyReward = (gameConfig && gameConfig.limits && gameConfig.limits.wdp_daily_reward) || 20;
+            
+            let singleCandidates = [];
+            accountsData.forEach(acc => {
+                const potWdp = Math.min((acc.wdp_days || 0) * wdpDailyReward, 140);
+                const totalAsset = (acc.diamond || 0) + potWdp;
+                if (totalAsset >= totalCost) {
+                    const sisa = (acc.diamond || 0).toLocaleString('id-ID');
+                    singleCandidates.push({ ...acc, label: acc.nick + ' - Sisa ' + sisa + ' DM', val: acc.nick });
+                }
+            });
+
+            let comboOption = null;
+            if (qty > 1) {
+                const capable = accountsData.filter(acc => {
+                    const pot = Math.min((acc.wdp_days || 0) * wdpDailyReward, 140);
+                    return (acc.diamond || 0) + pot >= unitPrice;
+                }).sort((a, b) => (b.diamond || 0) - (a.diamond || 0));
+                if (capable.length >= qty) {
+                    const squad = capable.slice(0, qty);
+                    comboOption = {
+                        val: squad.map(a => a.nick).join(','),
+                        label: 'COMBO: ' + squad.map(a => a.nick + ' - Sisa ' + (a.diamond || 0).toLocaleString('id-ID') + ' DM').join(' & ')
+                    };
+                }
+            }
+
+            if (comboOption) {
+                const opt = document.createElement('option');
+                opt.value = comboOption.val;
+                opt.innerText = comboOption.label;
+                select.appendChild(opt);
+            }
+            singleCandidates.sort((a, b) => (b.diamond || 0) - (a.diamond || 0));
+            singleCandidates.forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c.val;
+                opt.innerText = c.label;
+                select.appendChild(opt);
+            });
+            if (singleCandidates.length === 0 && !comboOption) {
+                const opt = document.createElement('option');
+                opt.disabled = true;
+                opt.innerText = 'Tidak ada akun yang mencukupi';
+                select.appendChild(opt);
+            } else if (select.options.length > 1) {
+                select.selectedIndex = 1;
+            }
+        }
+
+        // === PARSER: Load data from localStorage and fill form ===
+        function loadParserData() {
+            try {
+                const parserDataStr = window.localStorage.getItem('parserData');
+                if (!parserDataStr) return; // No parser data
+
+                const data = JSON.parse(parserDataStr);
+                console.log('[PARSER] Loading data:', data);
+
+                // Fill basic info
+                if (data.orderId) {
+                    document.querySelector('input[name="orderId"]').value = data.orderId;
+                }
+                if (data.buyer) {
+                    document.querySelector('input[name="buyer"]').value = data.buyer;
+                }
+
+                // Fill target info
+                if (data.targetId) {
+                    document.querySelector('input[name="targetId"]').value = data.targetId;
+                }
+                if (data.targetZone) {
+                    document.querySelector('input[name="targetZone"]').value = data.targetZone;
+                }
+                if (data.targetNick) {
+                    document.querySelector('input[name="targetNick"]').value = data.targetNick;
+                }
+
+                // Fill quantity
+                if (data.qty) {
+                    document.getElementById('qtyInput').value = data.qty;
+                }
+
+                // Select product
+                if (data.item) {
+                    const productSelect = document.getElementById('productSelect');
+                    let found = false;
+                    for (let i = 0; i < productSelect.options.length; i++) {
+                        if (productSelect.options[i].value === data.item) {
+                            productSelect.selectedIndex = i;
+                            found = true;
+                            break;
+                        }
+                    }
+                    if (!found && productSelect.options.length > 0) {
+                        // Jika produk tidak ditemukan di list, set ke yang ada (user bisa ubah manual)
+                        productSelect.selectedIndex = 0;
+                    }
+                }
+
+                // Select account
+                if (data.akunAdmin) {
+                    const accountSelect = document.getElementById('accountSelector');
+                    let found = false;
+                    for (let i = 0; i < accountSelect.options.length; i++) {
+                        if (accountSelect.options[i].value === data.akunAdmin) {
+                            accountSelect.selectedIndex = i;
+                            found = true;
+                            break;
+                        }
+                    }
+                }
+
+                // Handle price override
+                if (data.selling_price_is_override && data.selling_price) {
+                    document.getElementById('overrideCheckbox').checked = true;
+                    document.getElementById('overridePriceGroup').style.display = 'flex';
+                    document.getElementById('overridePriceGroup').style.flexDirection = 'column';
+                    document.getElementById('sellingPriceInput').value = data.selling_price;
+                    
+                    if (data.selling_price_override_reason) {
+                        document.querySelector('input[name="selling_price_override_reason"]').value = data.selling_price_override_reason;
+                    }
+                }
+
+                // Recalculate totals
+                updateProduct();
+                calculateTotal();
+
+                // Show notification
+                if (typeof Swal !== 'undefined') {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Data Dimuat!',
+                        text: 'Order ' + data.orderId + ' sudah diisi ke form. Kamu masih bisa mengubah data sebelum process.',
+                        toast: true,
+                        position: 'top-end',
+                        showConfirmButton: false,
+                        timer: 4000
+                    });
+                } else {
+                    alert('Data order sudah dimuat ke form!');
+                }
+
+                // Clear parser data from localStorage
+                window.localStorage.removeItem('parserData');
+
+            } catch (err) {
+                console.error('[PARSER ERROR]', err);
+            }
+        }
+
+        // Load parser data when page is ready
+        setTimeout(function() {
+            loadParserData();
+        }, 500);
+    </script>
+    <%- include('./bottom_nav') %>
+</body>
+</html>

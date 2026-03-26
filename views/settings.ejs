@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Settings</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/store.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        body { background: var(--bg-body); padding-bottom: 120px; }
+        .modal-body { max-height: 60vh; overflow-y: auto; }
+        /* Memastikan SweetAlert terlihat jelas di atas elemen lain */
+        .swal2-container { z-index: 20000 !important; }
+        .settings-header { background: var(--surface); }
+    </style>
+</head>
+<body>
+    <div class="header settings-header">
+        <div style="display:flex; align-items:center; gap:10px;">
+            <a href="/" class="btn" style="width:auto; padding:6px 10px; background:#f0f2f5; color: var(--primary); text-decoration:none;">←</a>
+            <h1>Pengaturan</h1>
+        </div>
+    </div>
+
+    <div class="container mt-3 pb-5">
+
+        <div class="card border-0 shadow-sm mb-3">
+            <div class="card-body">
+                <h6 class="fw-bold text-primary mb-2">TEMPLATE STRUK (Dual-Receipt)</h6>
+                <p class="text-muted small mb-2">Struk A = instruksi Add Friend (order Pending). Struk B = bukti kirim (order Success). Isi format di bawah; kosongkan = pakai format default.</p>
+                <div class="alert alert-light border small mb-2 py-2">
+                    <strong>Keyword untuk mengambil data:</strong><br>
+                    <code>%BUYER%</code> nama pembeli · <code>%ITEM%</code> nama item · <code>%SENDER_NICK%</code> nick pengirim · <code>%SENDER_ID%</code> ID game pengirim · <code>%DATE%</code> tanggal kirim
+                </div>
+                <ul class="nav nav-tabs mb-2 small" id="receiptTab" role="tablist">
+                    <li class="nav-item" role="presentation"><button class="nav-link active" id="tab-a-id" data-bs-toggle="tab" data-bs-target="#pane-a-id" type="button">A (Follow) 🇮🇩</button></li>
+                    <li class="nav-item" role="presentation"><button class="nav-link" id="tab-a-en" data-bs-toggle="tab" data-bs-target="#pane-a-en" type="button">A (Follow) 🇬🇧</button></li>
+                    <li class="nav-item" role="presentation"><button class="nav-link" id="tab-b-id" data-bs-toggle="tab" data-bs-target="#pane-b-id" type="button">B (Success) 🇮🇩</button></li>
+                    <li class="nav-item" role="presentation"><button class="nav-link" id="tab-b-en" data-bs-toggle="tab" data-bs-target="#pane-b-en" type="button">B (Success) 🇬🇧</button></li>
+                </ul>
+                <form action="/api/save-receipt-template" method="POST">
+                    <div class="tab-content" id="receiptTabContent">
+                        <div class="tab-pane fade show active" id="pane-a-id" role="tabpanel">
+                            <label class="small text-muted">Template A (Follow Info) - Indonesia</label>
+                            <textarea name="receipt_template_a_id" class="form-control font-monospace small mt-1" rows="6" placeholder="Halo kak, mohon Add Friend akun ini: %SENDER_NICK% (ID: %SENDER_ID%) agar item bisa dikirim.&#10;Pesanan: %ITEM% | Pembeli: %BUYER% | %DATE%"><%= typeof receipt_template_a_id !== 'undefined' ? receipt_template_a_id : '' %></textarea>
+                        </div>
+                       <div class="tab-pane fade show active" id="pane-a-id" role="tabpanel">
+
+                            <label class="small text-muted">Template A (Follow Info) - English</label>
+                            <textarea name="receipt_template_a_en" class="form-control font-monospace small mt-1" rows="6" placeholder="Hello, please Add Friend this account: %SENDER_NICK% (ID: %SENDER_ID%) so we can send the item.&#10;Order: %ITEM% | Buyer: %BUYER% | %DATE%"><%= typeof receipt_template_a_en !== 'undefined' ? receipt_template_a_en : '' %></textarea>
+                        </div>
+                        <div class="tab-pane fade show active" id="pane-a-id" role="tabpanel">
+
+                            <label class="small text-muted">Template B (Success) - Indonesia</label>
+                            <textarea name="receipt_template_b_id" class="form-control font-monospace small mt-1" rows="6" placeholder="Pesanan %ITEM% sudah dikirim. Terima kasih, %BUYER%.&#10;%DATE%"><%= typeof receipt_template_b_id !== 'undefined' ? receipt_template_b_id : '' %></textarea>
+                        </div>
+                        <div class="tab-pane fade show active" id="pane-a-id" role="tabpanel">
+
+                            <label class="small text-muted">Template B (Success) - English</label>
+                            <textarea name="receipt_template_b_en" class="form-control font-monospace small mt-1" rows="6" placeholder="Order %ITEM% has been sent. Thank you, %BUYER%.&#10;%DATE%"><%= typeof receipt_template_b_en !== 'undefined' ? receipt_template_b_en : '' %></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary mt-3 w-100 fw-bold">Simpan Semua Template Struk</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm mb-3">
+            <div class="card-body p-3">
+                <h6 class="fw-bold text-dark mb-2">DATABASE AKUN EKSEKUTOR</h6>
+                <p class="text-muted small mb-3">Tambah, edit, atau hapus akun penimbun.</p>
+                
+                <button class="btn btn-primary w-100 py-3 fw-bold shadow-sm" data-bs-toggle="modal" data-bs-target="#accountModal">
+                    📂 KELOLA DATA AKUN (<%= accounts.length %>)
+                </button>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                <h6 class="fw-bold m-0 text-success">DAFTAR PRODUK / LAYANAN</h6>
+                <button class="btn btn-sm btn-success fw-bold" onclick="addProduct()">+ Tambah</button>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead class="table-light small">
+                        <tr>
+                            <th class="ps-3">Nama Produk</th>
+                            <th>Harga</th>
+                            <th class="text-end pe-3">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% products.forEach(p => { %>
+                        <tr>
+                            <td class="ps-3 fw-bold"><%= p.name %></td>
+                            <td><span class="badge bg-secondary"><%= p.price %></span></td>
+                            <td class="text-end pe-3">
+                                <button onclick="editProduct('<%= p.id %>', '<%= p.name %>', <%= p.price %>)" class="btn btn-sm btn-outline-primary">✎</button>
+                                <form action="/api/save-product" method="POST" class="d-inline" onsubmit="return confirm('Hapus produk ini?')">
+                                    <input type="hidden" name="id" value="<%= p.id %>">
+                                    <input type="hidden" name="action" value="delete">
+                                    <button class="btn btn-sm btn-outline-danger">🗑️</button>
+                                </form>
+                            </td>
+                        </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="accountModal">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title fw-bold">Manajemen Akun</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <table class="table table-striped mb-0 align-middle">
+                        <thead class="table-light sticky-top">
+                            <tr>
+                                <th class="ps-3">Akun (Nick / ID)</th>
+                                <th class="text-end pe-3">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% accounts.forEach(acc => { %>
+                            <tr>
+                                <td class="ps-3">
+                                    <span class="fw-bold d-block text-dark"><%= acc.nick %></span>
+                                    <small class="text-muted font-monospace"><%= acc.id %></small>
+                                </td>
+                                <td class="text-end pe-3">
+                                    <button onclick="editAccount('<%= acc.nick %>', '<%= acc.id %>')" class="btn btn-sm btn-outline-primary fw-bold">EDIT</button>
+                                    <form action="/api/save-account" method="POST" class="d-inline" onsubmit="return confirm('Yakin hapus akun <%= acc.nick %>? Stok akan hilang!')">
+                                        <input type="hidden" name="nick" value="<%= acc.nick %>">
+                                        <input type="hidden" name="action" value="delete">
+                                        <button class="btn btn-sm btn-outline-danger fw-bold">X</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success w-100 fw-bold" onclick="addAccount()">+ TAMBAH AKUN BARU</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // --- FUNGSI PRODUK ---
+        function addProduct() {
+            if (document.activeElement) document.activeElement.blur();
+            Swal.fire({
+                title: 'Tambah Produk',
+                html: `<input id="swal-name" class="form-control mb-2" placeholder="Nama Item"><input id="swal-price" type="number" class="form-control" placeholder="Harga (DM)">`,
+                showCancelButton: true, confirmButtonText: 'Simpan',
+                focusConfirm: false,
+                preConfirm: () => ({ name: document.getElementById('swal-name').value, price: document.getElementById('swal-price').value })
+            }).then((res) => {
+                if (res.isConfirmed && res.value.name) postProduct('add', null, res.value.name, res.value.price);
+            });
+        }
+        function editProduct(id, name, price) {
+            if (document.activeElement) document.activeElement.blur();
+            Swal.fire({
+                title: 'Edit Produk',
+                html: `<input id="swal-name" class="form-control mb-2" value="${name.replace(/"/g, '&quot;')}"><input id="swal-price" type="number" class="form-control" value="${price}">`,
+                showCancelButton: true, confirmButtonText: 'Update',
+                focusConfirm: false,
+                preConfirm: () => ({ name: document.getElementById('swal-name').value, price: document.getElementById('swal-price').value })
+            }).then((res) => {
+                if (res.isConfirmed) postProduct('edit', id, res.value.name, res.value.price);
+            });
+        }
+        function postProduct(action, id, name, price) {
+            const form = document.createElement('form'); form.method = 'POST'; form.action = '/api/save-product';
+            form.innerHTML = `<input type="hidden" name="action" value="${action}"><input type="hidden" name="id" value="${id}"><input type="hidden" name="name" value="${name}"><input type="hidden" name="price" value="${price}">`;
+            document.body.appendChild(form); form.submit();
+        }
+
+        // --- FUNGSI AKUN (hindari autofocus warning) ---
+        function addAccount() {
+            if (document.activeElement) document.activeElement.blur();
+            Swal.fire({
+                title: 'Tambah Akun Baru',
+                target: document.getElementById('accountModal'),
+                html: `
+                    <input id="add-nick" class="form-control mb-2 fw-bold" placeholder="Nickname (mis: tacer1)">
+                    <input id="add-id" class="form-control font-monospace" placeholder="ID Game (mis: 123456(1234))">
+                `,
+                showCancelButton: true, confirmButtonText: 'TAMBAH',
+                focusConfirm: false,
+                preConfirm: () => ({ nick: document.getElementById('add-nick').value, id: document.getElementById('add-id').value })
+            }).then((res) => {
+                if (res.isConfirmed && res.value.nick) postAccount('add', null, res.value.nick, res.value.id);
+            });
+        }
+
+        function editAccount(oldNick, oldId) {
+            if (document.activeElement) document.activeElement.blur();
+            Swal.fire({
+                title: `Edit ${oldNick}`,
+                target: document.getElementById('accountModal'),
+                html: `
+                    <label class="small text-muted">Nickname</label>
+                    <input id="edit-nick" class="form-control mb-2 fw-bold" value="${(oldNick || '').replace(/"/g, '&quot;')}">
+                    <label class="small text-muted">ID Game</label>
+                    <input id="edit-id" class="form-control font-monospace" value="${(oldId || '').replace(/"/g, '&quot;')}">
+                `,
+                showCancelButton: true, confirmButtonText: 'SIMPAN',
+                focusConfirm: false,
+                preConfirm: () => ({ nick: document.getElementById('edit-nick').value, id: document.getElementById('edit-id').value })
+            }).then((res) => {
+                if (res.isConfirmed) postAccount('edit', oldNick, res.value.nick, res.value.id);
+            });
+        }
+
+        function postAccount(action, oldNick, nick, id) {
+            const form = document.createElement('form'); form.method = 'POST'; form.action = '/api/save-account';
+            form.innerHTML = `
+                <input type="hidden" name="action" value="${action}">
+                <input type="hidden" name="oldNick" value="${oldNick}">
+                <input type="hidden" name="nick" value="${nick}">
+                <input type="hidden" name="id" value="${id}">
+            `;
+            document.body.appendChild(form); form.submit();
+        }
+    </script>
+    <%- include('./bottom_nav') %>
+</body>
+</html>
